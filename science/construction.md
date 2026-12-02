@@ -90,7 +90,7 @@ M^2\frac{v^2\sin^2(M\theta+\phi)}
 {1-v^2\cos^2(M\theta+\phi)}.
 ```
 
-The complete raw detector record can have more information; this formula is an attained lower bound for that record. Since $0<v<1$, its denominator is strictly positive. At a calibrated quadrature, $M\theta+\phi=\pi/2$ modulo $\pi$,
+The complete raw detector record can have more information; this formula is an attained lower bound for that record. Since $0 \lt v \lt 1$, its denominator is strictly positive. At a calibrated quadrature, $M\theta+\phi=\pi/2$ modulo $\pi$,
 
 ```math
 F_\phi=M^2v^2.

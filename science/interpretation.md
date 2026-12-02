@@ -97,7 +97,7 @@ At $p=0$, local GHZ readout already suffices. If $p=p_N$ decreases with size and
 For a GHZ group of size $M$, even the phase-labeled record is periodic under
 $\theta\mapsto\theta+2\pi/M$. The two-setting construction prevents vanishing slopes; the continuous setting makes the local information phase independent. Neither distinguishes these identical fringes.
 
-A global estimation guarantee would need additional scale information, a prior restriction or a multiscale sensing design, together with its full resource accounting. No such guarantee is asserted here.
+The [global experiment](global-phase-risk.md) obtains scale information from additional frequencies in the same exposure. It allocates single-sensor Ramsey probes to a coarse estimate and uses protected GHZ groups for each successive refinement. The depth threshold for global circular risk then follows by combining the all-probe information bound with a periodic risk converse.
 
 ### Geometry and ancillary systems must be counted
 
@@ -107,4 +107,4 @@ The geometric lower construction uses full cubes. A collection of isolated qubit
 
 The [related-work account](../references/RELATED_WORK.md) distinguishes the contribution from product-local/global noisy-readout endpoints, the established global GHZ decoder, and ideal-detector readout-depth transitions with the same asymptotic exponents. The project does not claim to introduce purification bounds, repetition decoding, or the first relation between circuit depth and observability.
 
-The central result is the explicit arbitrary-probe ceiling under independent terminal detector noise, together with matching lattice logarithmic enhancement and matched threshold orders. Its constants are conservative, the all-to-all leading coefficient remains open, and the finite checks do not certify publication priority or replace the proofs.
+The explicit arbitrary-probe ceiling under independent terminal noise gives matching lattice logarithmic enhancement and matched depth thresholds, both for local information and for global risk in the symmetric detector model. Its constants are conservative, the all-to-all leading coefficient remains open, and the finite checks do not certify publication priority or replace the proofs.

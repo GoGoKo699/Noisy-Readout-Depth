@@ -12,11 +12,12 @@ The answer has two parts. An upper bound applies to every input state and every 
 | Why does independent detector noise limit every probe? | [Causal-support converse](converse.md) |
 | How can small readout blocks protect a large sensing phase? | [Block readout construction](construction.md) |
 | How much information is available at each depth? | [Finite-size precision frontier](frontier.md) |
-| Does the result extend beyond symmetric bit flips? | [General classical detectors](detectors.md) |
+| How can one exposure identify an arbitrary phase? | [Global phase risk](global-phase-risk.md) |
+| Does the local-information result extend beyond symmetric bit flips? | [General classical detectors](detectors.md) |
 | What are the physical meaning and necessary boundaries? | [Interpretation and limits](interpretation.md) |
 | Which ingredients are inherited, and which comparison is being made? | [Related work](../references/RELATED_WORK.md) |
 | Which finite statements have been checked computationally? | [Verification](../verification/README.md) |
 
-The proofs form a short dependency structure. The detector-to-erasure comparison and an environmental gauge give the support-intersection bound. Circuit causality turns it into architecture-dependent upper bounds. The block construction, its decoding error, and an explicit packing argument give the lower bounds. These meet in the logarithmic-order lattice frontier and the optimal orders of depth for Heisenberg-scale local Fisher information.
+The proofs form a short dependency structure. The detector-to-erasure comparison and an environmental gauge give the support-intersection bound. Circuit causality turns it into architecture-dependent upper bounds. The block construction, its decoding error, and an explicit packing argument give the lower bounds. These meet in the logarithmic-order lattice frontier and the optimal orders of depth for Heisenberg-scale local Fisher information. The global result combines the information bound with a periodic risk argument, and the decoder with coarse Ramsey anchors and protected harmonics.
 
-Throughout, the physical generator is a sum of single-qubit Pauli operators, detector errors are independent, readout gates are ideal, and only one terminal measurement round is allowed. Preparation cost and global phase identification are separate resources. The [model](model.md) fixes these qualifications before any asymptotic statement.
+Throughout, the physical generator is a sum of single-qubit Pauli operators, detector errors are independent, readout gates are ideal, and only one terminal measurement round is allowed. The global analysis counts all sensors used for phase identification within one exposure. Probe preparation remains a separate resource. The [model](model.md) fixes these qualifications before any asymptotic statement.

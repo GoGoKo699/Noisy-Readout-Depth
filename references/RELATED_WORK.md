@@ -1,6 +1,6 @@
 # Related work and attribution
 
-This project concerns a particular resource question: how the depth of an ideal coherent readout circuit limits the local Fisher information obtainable from arbitrary probes when every output is measured once through an independent imperfect detector. The sensing generator is $H=\frac12\sum_i Z_i$. Preparation depth, noise during sensing, and global phase identification are separate questions, as specified in the [model](../science/model.md).
+This project concerns a particular resource question: how the depth of an ideal coherent readout circuit limits the local Fisher information obtainable from arbitrary probes when every output is measured once through an independent imperfect detector. The global phase-risk result studies the same single-exposure interface with symmetric assignment errors. The sensing generator is $H=\frac12\sum_i Z_i$. Preparation depth and noise during sensing remain separate resource questions under the [model](../science/model.md).
 
 The contribution combines a causal-support information bound with a block construction attaining its depth orders. The underlying metrological methods and the basic decoder are established. This page identifies those dependencies and distinguishes the closest results. Full bibliographic records are in [references.bib](references.bib).
 
@@ -47,6 +47,18 @@ Disjoint supports cancel. This evaluation, followed by circuit-causality bounds 
 Theorem 1 establishes the same depth orders, $\Theta((\log N)^{1/D})$ on a $D$-dimensional architecture and $\Theta(\log\log N)$ with all-to-all connectivity. Its final computational-basis measurement is ideal. Below threshold there exists a smooth pure-state encoding with QFI one whose information is inaccessible to every allowed shallow readout. Above threshold a randomized readout extracts a constant QFI fraction for every smooth pure-state encoding.
 
 The quantifiers differ here. For the fixed additive sensing generator and independent detector noise, the upper bound applies to **every probe state**. The construction optimizes sensitivity using a specific family of probes, rather than guaranteeing universal readout of every encoding. With ideal detectors, GHZ already yields $N^2$ FI using local Hadamards, so the older worst-case obstruction does not imply the noisy-detector ceiling. The shared exponents and the general relationship between readout and depth are therefore not claimed as new discoveries.
+
+## higgins2009
+
+**B. L. Higgins, D. W. Berry, S. D. Bartlett, M. W. Mitchell, H. M. Wiseman, and G. J. Pryde, “Demonstrating Heisenberg-limited unambiguous phase estimation without adaptive measurements,” New Journal of Physics 11, 073023 (2009).** [Published article](https://doi.org/10.1088/1367-2630/11/7/073023) · [Author manuscript](https://arxiv.org/pdf/0809.3308v4).
+
+Section 4.2 derives the nonadaptive dyadic phase-estimation scheme, its coarser-stage repetition schedule, and the contributions to circular loss when an earlier phase interval is misidentified. These are the precedents for the global construction. Their serial multi-pass interface supplies a harmonic through repeated calls on a probe. In the [global readout theorem](../science/global-phase-risk.md), a harmonic consumes a disjoint group of sensors exposed in parallel, and the parity must retain visibility through the same fixed noisy terminal detectors.
+
+## kimmel2015
+
+**S. Kimmel, G. H. Low, and T. J. Yoder, “Robust calibration of a universal single-qubit gate set via robust phase estimation,” Physical Review A 92, 062315 (2015).** [Published article](https://doi.org/10.1103/PhysRevA.92.062315) · [2021 erratum](https://doi.org/10.1103/PhysRevA.104.069901).
+
+Section V gives nonadaptive phase estimation from serial powers with bounded additive errors in two quadratures. The erratum revises the angular condition for a successful unwrap. The present proof uses a stricter angle tolerance and shares the robust-unwrapping principle. Raw parity of large sensor groups has exponentially decaying visibility with fixed independent detector errors, so the bounded-visibility condition must be supplied by the readout circuit. The depth-limited construction and sensor packing provide that condition, and the pointwise all-probe information bound supplies the global minimax converse.
 
 ## Established proof methods
 

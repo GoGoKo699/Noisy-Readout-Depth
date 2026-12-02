@@ -2,9 +2,9 @@
 
 **How much coherent control is needed to turn an entangled sensing state into useful data when the detectors are imperfect?**
 
-This project bounds the local Fisher information available from **every input state** after a depth-limited readout circuit and one round of independent noisy detection. A block construction attains the optimal orders of readout depth for Heisenberg-scale information.
+This project bounds the local Fisher information available from **every input state** after a depth-limited readout circuit and one round of independent noisy detection. Block readout attains the optimal depth orders for Heisenberg-scale local information. A multiscale experiment also attains the optimal depth orders for globally estimating a phase over the full circle in one exposure.
 
-There are $N$ qubit sensors with signal generator $H=\frac12\sum_iZ_i$. Readout gates are ideal, and every terminal bit is independently flipped with fixed probability $0<p<1/2$. Depth counts disjoint two-qubit layers; local gates and recorded classical settings are allowed.
+There are $N$ qubit sensors with signal generator $H=\frac12\sum_iZ_i$. Readout gates are ideal, and every terminal bit is independently flipped with fixed probability $0 \lt p \lt 1/2$. Depth counts disjoint two-qubit layers; local gates and recorded classical settings are allowed.
 
 | Readout connectivity | Necessary and sufficient depth order for $F_C=\Theta(N^2)$ |
 |---|---|
@@ -35,6 +35,12 @@ On a full cubic grid, the optimum phase-uniform **local** information $\mathcal 
 
 The constants are uniform in size and depth for fixed $p,D$. This matches the order of the logarithmic enhancement, not its exact leading coefficient.
 
+## Global phase estimation
+
+A single large GHZ probe gives repeated fringes. The [global estimator](science/global-phase-risk.md) uses single-sensor Ramsey probes to identify the coarse phase and protected GHZ groups of several sizes to refine it. All probes share one exposure and one terminal detector round. The coarse probes count toward the same sensor budget, and the readout uses no additional qubits.
+
+For fixed detector noise, the depth orders in the table are also necessary and sufficient to obtain worst-case circular mean-square error of order $N^{-2}$. On a full grid the [global risk](science/global-phase-risk.md#risk-and-principal-result) has the same logarithmic enhancement over the product-probe order $N^{-1}$ as the local-information frontier. The all-to-all leading depth coefficient remains open.
+
 ## Read the science
 
 Start with the [scientific reading route](science/README.md) and [exact model and statements](science/model.md).
@@ -44,6 +50,7 @@ Start with the [scientific reading route](science/README.md) and [exact model an
 | Why arbitrary entanglement cannot evade the bound | [Causal-support converse](science/converse.md) |
 | How small readout blocks protect a large sensing phase | [Block construction](science/construction.md) |
 | Integer packing, intermediate depth, and the threshold orders | [Finite-size frontier](science/frontier.md) |
+| How one exposure identifies the phase over the full circle | [Global phase risk](science/global-phase-risk.md) |
 | Asymmetric and nonbinary classical detector outputs | [General detectors](science/detectors.md) |
 | Physical meaning, preparation cost, and counterexamples | [Interpretation and limits](science/interpretation.md) |
 | Inherited methods and closest results | [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib) |
@@ -72,7 +79,7 @@ The checks compare explicit small quantum circuits, detector distributions, circ
 
 ## Scope
 
-The optimized resource is terminal readout depth. The input probe is supplied; its preparation, sensing decoherence and noisy-gate behavior are separate costs. There is one terminal measurement round, independent detector noise, and bounded gate fan-in. The performance measure is local Fisher information, including a phase-uniform local guarantee; GHZ phase aliases remain. These assumptions are illustrated by explicit [counterexamples and resource comparisons](science/interpretation.md).
+The optimized resource is terminal readout depth. The input probe is supplied; its preparation, sensing decoherence and noisy-gate behavior are separate costs. There is one terminal measurement round, independent detector noise, and bounded gate fan-in. The local result measures Fisher information. The global result measures circular loss and resolves the aliases by using multiple frequencies with independent symmetric bit flips. These assumptions are illustrated by explicit [counterexamples and resource comparisons](science/interpretation.md).
 
 ## Purpose and contact
 

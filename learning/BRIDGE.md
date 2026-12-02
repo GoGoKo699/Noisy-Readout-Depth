@@ -17,7 +17,7 @@ An $X$ measurement has two outcomes $Y=+1,-1$. Its ideal probabilities are $(1+Y
 
 ```math
 P_\theta(Y=y)=\frac{1+yq\cos\theta}{2},
-\qquad 0<p<\frac12.
+\qquad 0 \lt p \lt \frac12.
 ```
 
 The error reduces the fringe contrast from one to $q$. Its effect on precision depends on the slope as well as the contrast. For any binary distribution of the form $P(y)=(1+ym)/2$, direct differentiation gives
@@ -201,7 +201,7 @@ The common overlap $\eta$ allows erasure simulation; the discrimination rate $\c
 
 Several resource changes alter the question. Pair-correlated errors can preserve total parity despite imperfect individual detectors. Repeating nondestructive detector measurements supplies redundancy through additional rounds. Unbounded qubit density invalidates the quoted geometric cone counts. A sparse or disconnected layout need not support the full-cube construction. These are concrete boundaries with [explicit examples](../science/interpretation.md#assumptions-with-concrete-failure-modes), not consequences covered by the theorem.
 
-Preparation is also separate: supplying a GHZ state across many blocks can be much more costly than the terminal decoder. The readout result identifies an additional resource needed to retrieve an already encoded signal. These distinctions are the synthesis of [M28–M29](MILESTONES.md#m28).
+Preparation is also separate: supplying a GHZ state across many blocks can be much more costly than the terminal decoder. The readout result identifies an additional resource needed to retrieve an already encoded signal. These distinctions are the synthesis of [M28–M30](MILESTONES.md#m28).
 
 ## 8. Putting the argument together
 
@@ -209,6 +209,12 @@ The construction and converse meet because detector reliability improves exponen
 
 The project inherits its metrological foundations, purification method and basic global decoder. The [related-work comparison](../references/RELATED_WORK.md) also identifies an ideal-detector depth transition with the same exponents and different quantifiers. The bounded contribution here is the terminal-noise, arbitrary-probe ceiling and its matching lattice enhancement and threshold constructions. [M30](MILESTONES.md#m30) integrates that claim with its provenance and resource limits.
 
-For the exact theorem route, read [model](../science/model.md) → [converse](../science/converse.md) and [construction](../science/construction.md) → [frontier](../science/frontier.md) → [detector extension](../science/detectors.md) and [physical interpretation](../science/interpretation.md). The [verification route](../verification/README.md) checks finite identities and circuit realizations; those computations complement the analytical proofs.
+For the exact theorem route, read [model](../science/model.md) → [converse](../science/converse.md) and [construction](../science/construction.md) → [frontier](../science/frontier.md) → [detector extension](../science/detectors.md), [global risk](../science/global-phase-risk.md), and [physical interpretation](../science/interpretation.md). The [verification route](../verification/README.md) checks finite identities and circuit realizations; those computations complement the analytical proofs.
+
+## 9. From a readable fringe to a global estimate
+
+A two-quadrature readout of a group of $M$ GHZ sensors estimates the angle $M\theta$ modulo $2\pi$. As a worked step, suppose the coarse estimate is already within $\pi/(8M)$ of $\theta$. The candidate angles obtained by dividing by $M$ are separated by $2\pi/M$. If the quadrature angle is within $\pi/8$ of $M\theta$, the candidate nearest the coarse estimate is in the correct fringe. At the next frequency, $2M$, the preceding error doubles in phase units and still leaves enough room for the same rule.
+
+The [global protocol](../science/global-phase-risk.md#how-one-experiment-resolves-the-fringes) uses single-sensor Ramsey data to start this process. The high frequencies spend their sensors on fine precision. The low frequencies get extra repeats because an incorrect early fringe can cause a much larger error. All frequencies are measured in parallel in one exposure. The companion [periodic converse](../science/global-phase-risk.md#a-periodic-information-converse) takes a uniform prior over the phase circle, so the local score bounds global error without an unbiased-estimation assumption. See [M29](MILESTONES.md#m29) for the corresponding understanding target.
 
 [Learning route](README.md) · [Educational anchor](ANCHOR.md) · [Thirty milestones](MILESTONES.md)

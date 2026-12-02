@@ -8,7 +8,13 @@ import sys
 
 def main():
     directory = Path(__file__).resolve().parent
-    for name in ("check_channels.py", "check_frontier.py", "check_detectors.py"):
+    checks = (
+        "check_channels.py",
+        "check_frontier.py",
+        "check_detectors.py",
+        "check_global_phase_risk.py",
+    )
+    for name in checks:
         completed = subprocess.run(
             [sys.executable, str(directory / name)],
             check=False,

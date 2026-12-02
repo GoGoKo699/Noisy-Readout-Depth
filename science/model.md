@@ -17,7 +17,7 @@ There are $N$ qubit sensors. An arbitrary parameter-independent state $\rho$ und
 
 The parameter $\theta$ is dimensionless; a physical coupling or sensing time can be restored by the chain rule for Fisher information. A parameter-independent unitary $V$ then acts on these same $N$ qubits. Its depth $d$ counts layers of disjoint two-qubit gates. Arbitrary one-qubit gates may occur between layers and do not increase $d$.
 
-Finally, every qubit is measured in the computational basis, and each measured bit is independently flipped with probability $p$. Unless stated otherwise, $0<p<1/2$ is fixed as $N$ grows. There is one terminal detector round. There are no intermediate measurements or extra quantum output systems.
+Finally, every qubit is measured in the computational basis, and each measured bit is independently flipped with probability $p$. Unless stated otherwise, $0 \lt p \lt 1/2$ is fixed as $N$ grows. There is one terminal detector round. There are no intermediate measurements or extra quantum output systems.
 
 The allowed experiment may draw a classical setting independently of $\theta$, choose the corresponding input and readout, and retain the setting in its record. Its Fisher information is the probability-weighted average of the conditional Fisher informations. Arbitrary classical processing is allowed. In particular, the upper bounds apply to the complete raw detector record before any decoding or estimator is chosen.
 
@@ -46,7 +46,7 @@ F_C(\theta)\le F_Q(\rho_\theta)\le N^2.
 
 For a pure unitary family, $F_Q=4\mathrm{Var}(H)$; the spectral width of $H$ is $N$, which proves the last bound, including mixed states by purification. Product equatorial probes have QFI $N$ and GHZ probes have QFI $N^2$. The standard local-estimation definitions are reviewed in [Tóth and Apellaniz](../references/references.bib) and [Paris](../references/references.bib).
 
-With independent repetitions and the usual local regularity and unbiasedness conditions, Fisher information governs the Cramér–Rao lower bound on estimator variance. A large value does not resolve the many identical fringes of a GHZ likelihood. No global phase-risk claim is inferred here.
+With independent repetitions and the usual local regularity and unbiasedness conditions, Fisher information governs the Cramér–Rao lower bound on estimator variance. A large value does not resolve the many identical fringes of a GHZ likelihood. The [global phase-risk result](global-phase-risk.md) controls those aliases by changing the sensing design and counting the sensors used for phase identification.
 
 For a clean phase-uniform frontier, define
 
@@ -134,6 +134,10 @@ For a fixed informative classical binary-input detector with a finite output alp
 ```
 
 When $0<\eta<1$, the same converse holds with this $\eta$, and the same depth orders and logarithmic lattice frontier follow from exponential discrimination of repeated detector outputs. [General detectors](detectors.md) proves the statement, including asymmetric error handling.
+
+### T5. Full-circle phase estimation in one exposure
+
+For fixed independent symmetric detector errors, the [global risk theorem](global-phase-risk.md) bounds the worst-case expectation of circular loss $2-2\cos(\widehat\theta-\theta)$. It gives matching logarithmic orders in the depth-dependent improvement over the $N^{-1}$ risk scale on the full grid. The depth orders in T2 and T3 are necessary and sufficient for worst-case global $N^{-2}$ risk. Coarse and fine measurements use disjoint groups of the same $N$ sensors in one exposure and one terminal round.
 
 ## Boundaries that affect the result
 
