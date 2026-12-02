@@ -21,7 +21,7 @@ B=\sum_y\sqrt{q_0(y)q_1(y)},
 \chi=-\log B.
 ```
 
-Assume $0<\eta<1$. The detector has both a nonzero common part and some ability to distinguish the two bits. Then $0<B<1$ and $\chi>0$: nonzero overlap makes $B>0$, while equality in Cauchy–Schwarz would give $B=1$ only for identical distributions.
+Assume $0<\eta<1$. The detector has both a nonzero common part and some ability to distinguish the two bits. Then $0 \lt B \lt 1$ and $\chi>0$: nonzero overlap makes $B>0$, while equality in Cauchy–Schwarz would give $B=1$ only for identical distributions.
 
 For a BSC, $\eta=2p$ and $B=2\sqrt{p(1-p)}$. The converse uses $\eta$ and the constructive rate uses $\chi$. Equal overlap does not imply equal sharp performance for different detectors.
 

@@ -112,7 +112,7 @@ Set $\eta=2p$. The upper bound implies
 for a constant $B_{p,D}$, while the ideal ceiling gives
 $\log(1+\mathcal F/N)\le\log(1+N)$.
 
-For the lower bound, $0<A_{p,D}\le1$, and concavity gives
+For the lower bound, $0 \lt A_{p,D}\le1$, and concavity gives
 $\log(1+Ax)\ge A\log(1+x)$ for $x\ge0$. Consequently,
 
 ```math
@@ -212,6 +212,7 @@ The constructive side identifies why logarithmic block size is enough: a block d
 | Lattice order of $\log(1+\mathcal F/N)$ | Matched above and below for full cubic grids |
 | Depth order for $\Theta(N^2)$ local information | Matched for full cubic grids and all-to-all connectivity |
 | Exact constants, optimal finite-depth circuits, all-to-all leading threshold coefficient | Not fixed by these bounds |
-| Preparation cost, gate-noise tolerance, global phase-estimation risk | Separate resource questions |
+| Global phase-estimation risk | [Full-circle bound and construction](global-phase-risk.md) for the same sensor budget and symmetric detector model |
+| Preparation cost and gate-noise tolerance | Separate resource questions |
 
 The finite computations in [verification](../verification/README.md) check circuit schedules, grouping arithmetic and the phase-average formula. The inequalities above are analytical arguments and do not rely on extrapolating those computations.

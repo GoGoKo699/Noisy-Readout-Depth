@@ -301,20 +301,20 @@ Dependencies refer only to earlier milestones. A dependency identifies an idea u
 
 ### M29
 
-**The boundaries that give the theorem its physical meaning**
+**Global phase risk with the same sensor budget**
 
-- **Central question:** Which changes to the experiment remove the obstruction or require a different theorem?
-- **Understanding target:** Explain the counterexamples from parity-preserving correlated errors and repeated QND measurements. Distinguish terminal readout depth from preparation depth, pre-readout coherence loss, physical density, gate fan-in and global estimation resources; retain fixed detector parameters in the asymptotic claim.
-- **Dependencies and story role:** M06, M09–M12, M21–M28. Test the integrated result against changes to its load-bearing assumptions.
-- **Conceptual connection:** A resource law is meaningful only when all channels and operations capable of avoiding its bottleneck are accounted for.
-- **Source pointers:** Anchor §6 supplies the broader noisy-metrology comparison; [resource accounting](../science/interpretation.md#resource-accounting), [concrete failure modes](../science/interpretation.md#assumptions-with-concrete-failure-modes).
+- **Central question:** How can one exposure resolve the aliases of a high-frequency GHZ fringe?
+- **Understanding target:** Design a coarse Ramsey reference and a hierarchy of protected GHZ frequencies. Explain why the first incorrect unwrap contributes a scale-dependent loss and how the weighted repetition schedule keeps its contribution small. Derive the circular information bound by periodic integration by parts.
+- **Dependencies and story role:** M02–M03, M11, M19–M20, M22–M26. Turn the depth-dependent information bounds into a global inference theorem under the same sensor budget.
+- **Conceptual connection:** Poorly localized fringe choices can dominate mean-square error. Coarse probes and repeated measurements at several protected frequencies control those errors within the same exposure.
+- **Source pointers:** Anchor §4.1 supplies the local information definition; [global risk theorem](../science/global-phase-risk.md), [multiscale antecedents](../references/RELATED_WORK.md#higgins2009).
 
 ### M30
 
 **The complete scientific contribution**
 
 - **Central question:** What has been established, how do its two arguments fit together, and how does it relate to previous work?
-- **Understanding target:** Explain the arbitrary-probe support-intersection ceiling, matched lattice logarithmic frontier and optimal threshold orders together with their scope. Identify inherited purification machinery and the global decoder, distinguish the ideal-detector depth result with the same exponents, and separate analytical proof from finite verification and publication-priority judgments.
+- **Understanding target:** Explain the arbitrary-probe ceiling and the local and global lattice frontiers. Identify what would change under correlated detector errors, repeated measurement, or a preparation-depth constraint. Credit the inherited purification, decoder, and multiscale mechanisms. Distinguish the ideal-detector depth result and the checks supporting each proof.
 - **Dependencies and story role:** M12–M29. Synthesize the narrative, assumptions, proof dependencies, attainable protocols and open quantitative gap.
 - **Conceptual connection:** Input entanglement supplies phase sensitivity; sufficient coherent readout makes that sensitivity accessible through independent imperfect detectors.
-- **Source pointers:** Anchor §§2.2, 4.1–4.3, 5.1 and 6 supplies the foundational context; [principal results](../science/model.md#principal-results), [what is and is not sharp](../science/frontier.md#what-is-and-is-not-sharp), [related work](../references/RELATED_WORK.md), [verification and its limits](../verification/README.md).
+- **Source pointers:** Anchor §§2.2, 4.1–4.3, 5.1 and 6 supplies the foundational context; [principal results](../science/model.md#principal-results), [what is and is not sharp](../science/frontier.md#what-is-and-is-not-sharp), [concrete failure modes](../science/interpretation.md#assumptions-with-concrete-failure-modes), [related work](../references/RELATED_WORK.md), [verification and its limits](../verification/README.md).

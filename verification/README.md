@@ -1,6 +1,6 @@
 # Reproduce the finite checks
 
-The scientific claims are proved in [science/](../science/README.md). These computations check concrete failure modes in the formulas and implementations: channel monotonicity, the erasure-gauge algebra, block parity with even or unequal blocks, legal fanout schedules, finite packing, and asymmetric detector decoding.
+The scientific claims are proved in [science/](../science/README.md). These computations check concrete failure modes in the formulas and implementations: channel monotonicity, the erasure-gauge algebra, block parity with even or unequal blocks, legal fanout schedules, finite packing, asymmetric detector decoding, and global fringe recovery.
 
 ## Run
 
@@ -13,19 +13,20 @@ python3 verification/run_all.py
 
 The inspected environment was Python **3.12.14**, NumPy **2.3.5**, and SciPy **1.17.0**. The numerical versions are pinned in [requirements.txt](requirements.txt). Each check locates its expected JSON relative to its own script, so it can also be invoked by absolute path from another directory.
 
-The default commands recompute the results, enforce the scientific assertions, and compare the output with the committed expected data. They do not rewrite those data.
+The channel, frontier and detector checks compare their recomputed outputs with committed expected data. The global-risk check evaluates analytical identities, tests the integer sensor budget and compares seeded risks to a dimensionless tolerance.
 
 ```bash
 python3 verification/check_channels.py
 python3 verification/check_frontier.py
 python3 verification/check_detectors.py
+python3 verification/check_global_phase_risk.py
 ```
 
 To export a fresh report, pass `--output /tmp/name.json` to an individual script. For the channel and frontier scripts this runs all scientific assertions and writes a fresh report instead of comparing the stored baseline. The detector script additionally performs its baseline comparison before export. Exporting a report is not permission to replace a baseline without investigating a discrepancy.
 
 ## Coverage and actual results
 
-All three modules passed in the inspected environment on **24 October 2026**.
+The channel, frontier and detector modules passed in their original inspected environment on **24 October 2026**. The global-risk module adds a direct check of the revised theorem.
 
 | Module and expected output | What is compared | Cases |
 |---|---|---:|
@@ -39,8 +40,11 @@ All three modules passed in the inspected environment on **24 October 2026**.
 | Same frontier module | Numerical quadrature of the phase-averaged parity FI versus $1-\sqrt{1-v^2}$, at several phase offsets. | 15 integrals |
 | [check_detectors.py](check_detectors.py), [expected_detectors.json](expected_detectors.json) | Exact rational likelihood enumeration for asymmetric ternary, one-sided binary and BSC detectors; overlap decomposition, Bayes error and complement symmetrization. | 9 repetition cases |
 | Same detector module | Fair ties, GHZ-correlated block bits, and biased correlated input distributions with explicit independent masks. | 2 tie + 9 parity + 3 biased-input cases |
+| [check_global_phase_risk.py](check_global_phase_risk.py) | Periodic score identity for a biased estimate, branch choices at the circle seam and first-wrong-lift loss bounds. Four valid all-to-all and grid schedules use seeded draws from the exact noisy parity likelihood at six phases each. | 4 schedules, 24 phase cases |
 
-The random-channel seed is **20261024**. All other case choices are deterministic. Random input samples probe implementation failures; they are not an ensemble theorem or a search over all states.
+The global-risk check uses seed **20261202** and 18,000 draws at each tested phase. It validates the classical estimator and budgets; the circuit-level parity readout is covered by the channel check. The four maximum values of the sampled loss multiplied by the highest-level repeats and squared frequency are **1.539, 1.610, 1.043, and 0.994**. These numerical results sample the displayed cases; the all-phase risk guarantee rests on the [proof](../science/global-phase-risk.md).
+
+The random-channel seed is **20261024**. The remaining case choices are deterministic. Random input samples probe implementation failures; they are not an ensemble theorem or a search over all states.
 
 Representative numerical discrepancies from this run:
 
@@ -54,7 +58,7 @@ Representative numerical discrepancies from this run:
 | Uniform-phase integral | $2.11\times10^{-15}$ |
 | General detector identities | $1.67\times10^{-16}$ |
 
-Values are rounded upward for this table; the committed JSON files contain the actual floating-point outputs. Portable baseline comparisons use absolute and relative tolerances: respectively $10^{-10}$ and $3\times10^{-8}$ for channels, $2\times10^{-11}$ and $2\times10^{-9}$ for the frontier, and $10^{-12}$ and $10^{-10}$ for detectors. Each module also enforces its own claim-specific inequalities. These checks remain active under Python optimization because they raise explicitly rather than relying on disabled `assert` statements.
+Values are rounded upward for this table; the committed JSON files contain the actual floating-point outputs. Portable baseline comparisons use absolute and relative tolerances: respectively $10^{-10}$ and $3\times10^{-8}$ for channels, $2\times10^{-11}$ and $2\times10^{-9}$ for the frontier, and $10^{-12}$ and $10^{-10}$ for detectors. Each module also enforces its own claim-specific inequalities. The three baseline-comparison modules raise explicitly on failures. Run the global-risk checks with the standard Python invocation above to evaluate their assertions.
 
 ## How to interpret a failure
 
@@ -62,7 +66,7 @@ A failed comparison identifies the case and location. First distinguish a meanin
 
 ## Evidence boundaries
 
-The finite checks do not prove the arbitrary-probe converse, the asymptotic frontier, or a publication-priority claim. They also do not simulate gate noise, sensing decoherence, a global phase estimator or an experimental apparatus.
+The finite checks do not prove the arbitrary-probe converse, the asymptotic frontier, or a publication-priority claim. The global-risk simulation samples the decoded likelihood under the ideal-gate detector model. Gate noise, sensing decoherence and apparatus behavior are outside the simulation.
 
 The analytical proof dependencies are:
 
@@ -70,5 +74,6 @@ The analytical proof dependencies are:
 2. [Construction](../science/construction.md): exact parity likelihood and finite discrimination error.
 3. [Frontier](../science/frontier.md): integer grouping, spatial tiling, and the asymptotic inequalities.
 4. [General detectors](../science/detectors.md): common-overlap simulation and asymmetric logical-channel symmetrization.
+5. [Global phase risk](../science/global-phase-risk.md): periodic information bound, visibility and sensor packing, and multiscale risk analysis.
 
 Source checks and numerical tests also do not establish correct rendering by a hosting platform. Mathematical display is a separate visual inspection.
