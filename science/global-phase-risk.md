@@ -79,7 +79,7 @@ K=\left\lfloor\frac{\lceil L/2\rceil}{\ell}\right\rfloor
 \ge\frac{N}{2^{D+1} b}.
 ```
 
-With all-to-all gates, reserve half the sensors for anchors and use full size-$b$ blocks in the other half. Then $K$ is at least a constant times $N/b$. Only occupied cubes or blocks are used. Unused sensors can be put in $Z$ eigenstates and ignored.
+With all-to-all gates, reserve half the sensors for anchors and use complete blocks of size $b$ in the other half. Then $K$ is at least a constant times $N/b$. Only occupied cubes or blocks are used. Unused sensors can be put in $Z$ eigenstates and ignored.
 
 Use the grouping cap $k_b=\max(1,\lfloor1/(8\epsilon_b)\rfloor)$ from the [finite grouping lemma](frontier.md#a-finite-grouping-lemma). The lemma gives $k_b\ge\exp(c_pb)/16$ and a fixed visibility lower bound $v_\star=\min(3/4,1-2p)$ for every $1\le k\le k_b$. Put $c=v_\star^2\sin^2(\pi/8)/4$. Fix an integer $A$ with $cA>\log4$. For large enough $N$, take the largest power of two $r=2^J$ satisfying
 
@@ -93,7 +93,7 @@ At level $j=0,\ldots,J$, use $m_j=m+A(J-j)$ groups for each quadrature, with $2^
 
 Write $f_j=b2^j$. Let $\varphi_j$ be the angle from the two quadratures at level $j$. For each $j$ choose the lift of $\varphi_j/f_j$ nearest the previous estimate on the circle. Equivalently, add the principal angle of $\varphi_j-f_j\widehat\theta_{j-1}$, divided by $f_j$, to $\widehat\theta_{j-1}$. The estimate is $\widehat\theta_J$.
 
-If the coarse angle is accurate to $\pi/(8b)$ and all level angles are accurate to $\pi/8$, each update selects the correct lift. At $j\ge1$, the previous error times $f_j$ is at most $\pi/4$. Adding the present angular error gives at most $3\pi/8$, which is strictly below the lift decision boundary $\pi$. The same reasoning at $j=0$ uses the coarse guarantee. In this case the final wrapped error is the level-$J$ angular error divided by $f_J$.
+If the coarse angle is accurate to $\pi/(8b)$ and all level angles are accurate to $\pi/8$, each update selects the correct lift. At $j\ge1$, the previous error times $f_j$ is at most $\pi/4$. Adding the present angular error gives at most $3\pi/8$, which is strictly below the lift decision boundary $\pi$. The same reasoning at $j=0$ uses the coarse guarantee. In this case the final wrapped error is the angular error at level $J$ divided by $f_J$.
 
 If the first bad level is $j$, the previous wrapped error is at most $\pi/(4 f_j)$ and the sum of all remaining update magnitudes is at most $2\pi/f_j$. The final squared wrapped error is at most a constant times $f_j^{-2}$, and the probability of this event is at most $4\exp[-cm-cA(J-j)]$. A coarse-anchor failure pays at most 4 in circular loss. Combining these cases and using the unconditional top-level angular mean-square bound gives
 
