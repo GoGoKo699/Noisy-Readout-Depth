@@ -57,7 +57,7 @@ The construction does not restore an arbitrary unknown quantum state after detec
 
 The group state can be entangled across many readout blocks before the signal is applied. The readout circuit never creates that initial entanglement. Starting from product qubits under the same unitary gate restrictions, a global GHZ state on a full grid has preparation depth of order $L=N^{1/D}$; an all-to-all fanout prepares it in order $\log N$ layers.
 
-The lower order follows from causality: distant GHZ qubits have nonzero correlations, whereas observables with disjoint backward cones on a product input have factorized expectations. On a grid this forces a depth proportional to the diameter. All-to-all, pairwise intersection of the backward cones for $N$ outputs requires an exponentially growing cone, giving an order-$\log N$ lower bound. The standard fanout schedules give matching orders.
+The lower order follows from causality: distant GHZ qubits have nonzero correlations, whereas observables with disjoint backward cones on a product input have factorized expectations. On a grid this forces a depth proportional to the diameter. All-to-all, pairwise intersection of the backward cones for $N$ outputs requires an exponentially growing cone, giving a lower bound of order $`\log N`$. The standard fanout schedules give matching orders.
 
 Consequently the smaller terminal readout depth proved here does not imply the same improvement in total sensing-cycle depth. Preparation, storage lifetime and the sensing dynamics must be included in an application-specific comparison.
 

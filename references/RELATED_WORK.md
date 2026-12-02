@@ -28,15 +28,15 @@ Appendix C, Eqs. (94)–(97), supplies the closest general variational formula b
 
 Let $E$ be an independent-erasure pattern of probability $w_E$, let $h_i=VZ_iV^\dagger/2$ have support $C_i$, and set
 
-$$
-A_E=\sum_i\frac{\mathbf1\{C_i\subseteq E\}}{\eta^{|C_i|}}h_i.
-$$
+```math
+A_E=\sum_i\frac{\mathbf{1}\lbrace C_i\subseteq E\rbrace}{\eta^{\lvert C_i\rvert}}h_i.
+```
 
 Then $\sum_Ew_EA_E=H'=VHV^\dagger$. Choosing the older formula's branch Hamiltonian as $H_E=w_EA_E$ gives the gauge operator $\sum_Ew_EA_E^2-(H')^2$. Its explicit evaluation is
 
-$$
-\sum_{i,j}\bigl[\eta^{-|C_i\cap C_j|}-1\bigr]h_i h_j.
-$$
+```math
+\sum_{i,j}\bigl[\eta^{-\lvert C_i\cap C_j\rvert}-1\bigr]h_i h_j.
+```
 
 Disjoint supports cancel. This evaluation, followed by circuit-causality bounds and the matching construction, produces the resource law. It does not constitute a new general purification framework. The [self-contained proof](../science/converse.md) retains the negative $(H')^2$ term; discarding it before evaluating the independent-erasure average would lose the useful cancellation.
 
