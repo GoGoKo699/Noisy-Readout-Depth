@@ -9,9 +9,9 @@ The [construction](construction.md) supplies the exact error and likelihood form
 Suppose $K\ge1$ disjoint readout blocks of size $b\ge1$ are available, covering $N'=Kb$ sensors. Define
 
 ```math
-q=1-2p,\qquad
+u=1-2p,\qquad
 c_p=-\log(2\sqrt{p(1-p)}),\qquad
-v_*=\min\{3/4,q\}.
+v_*=\min\{3/4,u\}.
 ```
 
 For the majority error $\epsilon_b$, set
@@ -30,7 +30,7 @@ Every group has visibility at least $v_*$. If $\epsilon_b\le1/8$, then $r\epsilo
 (1-2\epsilon_b)^r\ge1-2r\epsilon_b\ge3/4.
 ```
 
-If $\epsilon_b>1/8$, then $r=1$ and $1-2\epsilon_b\ge q$. The same reasoning applies to the smaller final group.
+If $\epsilon_b>1/8$, then $r=1$ and $1-2\epsilon_b\ge u$. The same reasoning applies to the smaller final group.
 
 Since $\epsilon_b\le e^{-c_pb}$ and $\lfloor x\rfloor\ge x/2$ for $x\ge1$,
 
@@ -40,7 +40,7 @@ k_b\ge\frac1{16}e^{c_pb},
 r\ge\frac1{16}\min\{K,e^{c_pb}\}.
 ```
 
-For the first inequality when $1/(8\epsilon_b)<1$, use $k_b=1$ and $e^{c_pb}\le1/\epsilon_b<8$. Thus it also covers the short-block regime.
+For the first inequality when $1/(8\epsilon_b) \lt 1$, use $k_b=1$ and $e^{c_pb}\le1/\epsilon_b \lt 8$. Thus it also covers the short-block regime.
 
 Ignoring only the nonnegative contribution from the smaller final group,
 
@@ -213,6 +213,7 @@ The constructive side identifies why logarithmic block size is enough: a block d
 | Depth order for $\Theta(N^2)$ local information | Matched for full cubic grids and all-to-all connectivity |
 | Exact constants, optimal finite-depth circuits, all-to-all leading threshold coefficient | Not fixed by these bounds |
 | Global phase-estimation risk | [Full-circle bound and construction](global-phase-risk.md) for the same sensor budget and symmetric detector model |
-| Preparation cost and gate-noise tolerance | Separate resource questions |
+| Independent depolarization after layers | [Joint noise and depth bounds](layer-noise.md) |
+| Preparation costs and other gate faults | Separate resource questions |
 
 The finite computations in [verification](../verification/README.md) check circuit schedules, grouping arithmetic and the phase-average formula. The inequalities above are analytical arguments and do not rely on extrapolating those computations.

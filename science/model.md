@@ -15,7 +15,9 @@ There are $N$ qubit sensors. An arbitrary parameter-independent state $\rho$ und
 \qquad H=\frac12\sum_{i=1}^{N}Z_i.
 ```
 
-The parameter $\theta$ is dimensionless; a physical coupling or sensing time can be restored by the chain rule for Fisher information. A parameter-independent unitary $V$ then acts on these same $N$ qubits. Its depth $d$ counts layers of disjoint two-qubit gates. Arbitrary one-qubit gates may occur between layers and do not increase $d$.
+The parameter $\theta$ is dimensionless; a physical coupling or sensing time can be restored by the chain rule for Fisher information. For T1–T5 a parameter-independent unitary $V$ then acts on these same $N$ qubits. Its depth $d$ counts layers of disjoint two-qubit gates. Arbitrary one-qubit gates may occur between layers and do not increase $d$.
+
+In [T6](layer-noise.md) the same unitary layers are interleaved with independent depolarization.
 
 Finally, every qubit is measured in the computational basis, and each measured bit is independently flipped with probability $p$. Unless stated otherwise, $0 \lt p \lt 1/2$ is fixed as $N$ grows. There is one terminal detector round. There are no intermediate measurements or extra quantum output systems.
 
@@ -133,14 +135,20 @@ For a fixed informative classical binary-input detector with a finite output alp
 \eta=\sum_y\min\{P(y\mid0),P(y\mid1)\}.
 ```
 
-When $0<\eta<1$, the same converse holds with this $\eta$, and the same depth orders and logarithmic lattice frontier follow from exponential discrimination of repeated detector outputs. [General detectors](detectors.md) proves the statement, including asymmetric error handling.
+When $0 \lt \eta \lt 1$, the same converse holds with this $\eta$, and the same depth orders and logarithmic lattice frontier follow from exponential discrimination of repeated detector outputs. [General detectors](detectors.md) proves the statement, including asymmetric error handling.
 
 ### T5. Full-circle phase estimation in one exposure
 
 For fixed independent symmetric detector errors, the [global risk theorem](global-phase-risk.md) bounds the worst-case expectation of circular loss $2-2\cos(\widehat\theta-\theta)$. It gives matching logarithmic orders in the depth-dependent improvement over the $N^{-1}$ risk scale on the full grid. The depth orders in T2 and T3 are necessary and sufficient for worst-case global $N^{-2}$ risk. Coarse and fine measurements use disjoint groups of the same $N$ sensors in one exposure and one terminal round.
 
+### T6. Noise after every readout layer
+
+Retain the binary symmetric detectors and change the physical channel between layers. Every site is independently replaced by $I/2$ with probability $q$ after each executed two-qubit layer, including the last, even when idle. No record of replacements is available. Define $K=\min\{N,1/q\}$ with $K=N$ at $q=0$.
+
+The [layer-noise theorem](layer-noise.md) gives optimal orders $NK$ for local information and $1/(NK)$ for worst-case circular risk. At the requisite depths, bounded $Nq$ suffices for Heisenberg orders, and vanishing $Nq$ suffices for the local fraction to approach one. The corresponding necessities hold for every allowed depth and probe. The proof includes the grid frontier, the all-to-all depth orders and the cost of storing idle Ramsey probes.
+
 ## Boundaries that affect the result
 
-Independence of the detectors, bounded gate fan-in, and a single terminal measurement round are load-bearing. Readout gates are ideal. Probe preparation, sensing decoherence, physical gate durations and classical computation are outside this particular depth optimization. The [interpretation](interpretation.md) gives counterexamples and resource comparisons that show why these distinctions matter.
+Independence of the detectors, bounded gate fan-in, and a single terminal measurement round are load-bearing. T1–T5 assume ideal readout gates. T6 changes only the noise following each two-qubit layer. Probe preparation, sensing decoherence, physical gate durations and classical computation are outside this particular depth optimization. The [interpretation](interpretation.md) gives counterexamples and resource comparisons that show why these distinctions matter.
 
 The proofs establish a model-specific mathematical contribution. The [related-work comparison](../references/RELATED_WORK.md) attributes the global readout primitive and the purification method, and distinguishes a recent ideal-detector depth transition with the same exponents.

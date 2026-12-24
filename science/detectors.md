@@ -21,7 +21,7 @@ B=\sum_y\sqrt{q_0(y)q_1(y)},
 \chi=-\log B.
 ```
 
-Assume $0<\eta<1$. The detector has both a nonzero common part and some ability to distinguish the two bits. Then $0 \lt B \lt 1$ and $\chi>0$: nonzero overlap makes $B>0$, while equality in Cauchy–Schwarz would give $B=1$ only for identical distributions.
+Assume $0 \lt \eta \lt 1$. The detector has both a nonzero common part and some ability to distinguish the two bits. Then $0 \lt B \lt 1$ and $\chi>0$: nonzero overlap makes $B>0$, while equality in Cauchy–Schwarz would give $B=1$ only for identical distributions.
 
 For a BSC, $\eta=2p$ and $B=2\sqrt{p(1-p)}$. The converse uses $\eta$ and the constructive rate uses $\chi$. Equal overlap does not imply equal sharp performance for different detectors.
 
@@ -72,12 +72,12 @@ $\varepsilon_b=(\alpha_b+\beta_b)/2$.
 Pointwise comparison with the geometric mean proves the finite bound
 
 ```math
-0<\varepsilon_b\le\frac12 B^b
+0 \lt \varepsilon_b\le\frac12 B^b
 =\frac12e^{-\chi b}.
 ```
 
 Also, an optimal test can ignore all but one observation, so
-$\varepsilon_b\le\varepsilon_1=\eta/2<1/2$.
+$\varepsilon_b\le\varepsilon_1=\eta/2 \lt 1/2$.
 For completeness, $\varepsilon_b\ge\eta^b/2>0$, since the minimum of the two product likelihoods is at least the product of their pointwise minima.
 
 ### Symmetrize the logical channel
@@ -117,7 +117,7 @@ The complete [grouping lemma](frontier.md#a-finite-grouping-lemma) applies with
 ```math
 c_p\ \longrightarrow\ \chi,
 \qquad
-q=1-2p\ \longrightarrow\ 1-\eta,
+u=1-2p\ \longrightarrow\ 1-\eta,
 \qquad
 v_*=\min\{3/4,1-\eta\}.
 ```

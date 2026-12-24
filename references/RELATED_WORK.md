@@ -1,6 +1,6 @@
 # Related work and attribution
 
-This project concerns a particular resource question: how the depth of an ideal coherent readout circuit limits the local Fisher information obtainable from arbitrary probes when every output is measured once through an independent imperfect detector. The global phase-risk result studies the same single-exposure interface with symmetric assignment errors. The sensing generator is $H=\frac12\sum_i Z_i$. Preparation depth and noise during sensing remain separate resource questions under the [model](../science/model.md).
+How do circuit depth and faults during readout limit the information obtainable from an arbitrary probe? The receiver measures each output once through an independent imperfect detector. The global phase-risk result studies the same single-exposure interface with symmetric assignment errors. The sensing generator is $H=\frac12\sum_i Z_i$. Preparation depth and noise during sensing remain separate resource questions under the [model](../science/model.md).
 
 The contribution combines a causal-support information bound with a block construction attaining its depth orders. The underlying metrological methods and the basic decoder are established. This page identifies those dependencies and distinguishes the closest results. Full bibliographic records are in [references.bib](references.bib).
 
@@ -75,6 +75,22 @@ The single educational anchor is [Tóth and Apellaniz (2014)](../learning/ANCHOR
 | [Tóth and Apellaniz (2014), arXiv:1405.4878v4](https://arxiv.org/pdf/1405.4878v4) | §2.2: GHZ sensing; §§4.1–4.3: FI, QFI, and optimal measurement; §5.1: entanglement; §6: noise. |
 | [Paris (2009), arXiv:0804.2981v3](https://arxiv.org/pdf/0804.2981v3) | §§2–4: local estimation, estimability, pure states, and unitary families. |
 | [Demkowicz-Dobrzański, Jarzyna, and Kołodyński (2015), arXiv:1405.7703v3](https://arxiv.org/pdf/1405.7703v3) | §IV.A–B: classical and quantum estimation; §V.A: ideal limits; §VI.B: QFI bounds under noise. |
+
+## Noise between layers
+
+### An information bound from the first layer
+
+[Kołodyński and Demkowicz-Dobrzański (2013)](https://doi.org/10.1088/1367-2630/15/7/073043), §4.1.3, Eqs. (23)–(24), give the channel-extension method and its condition for eliminating cross terms. The [first-layer proof](../science/layer-noise.md#why-a-single-layer-limits-every-probe) applies that method to disjoint parts that may have different gates. [Finite-Cadence Quantum Metrology](https://github.com/GoGoKo699/Finite-Cadence-Quantum-Metrology/blob/3e41d4d8079d779e7841c8a629ade37aaafdc3eb/science/cadence_budget_converse.md) also splits generator monomials across two Kraus labels in a commuting dephasing problem. Here an arbitrary first pair gate can turn a local generator into a two-site Pauli product. Two single-site Pauli errors then represent that product at a cost of order $1/q$ even at small replacement probability $q$. Interpolation with the ideal bound separates constant-fraction sensitivity from recovery of the full fraction.
+
+### Active readout and fault propagation
+
+[Hicks et al. (2022)](https://doi.org/10.1103/PhysRevA.105.012419) study active readout with encoding errors. Their analysis identifies how a fault at an early CNOT can reach several copies. [Huang (2026)](https://doi.org/10.1038/s44335-026-00094-0) analyzes repetition for sampled output strings. [Czabán et al. (2026)](https://arxiv.org/abs/2606.30606) compare repetition layouts and hardware. These are precedents for coding before detection and for charging the encoding operations.
+
+In the [three parity computations](../science/layer-noise.md#recycle-the-sensors-to-protect-three-parity-computations), a cell clears five sites after all six have acquired the signal. The three computations protect one block parity. Their early faults have a linear cost. Subsequent independent faults must spoil at least two decisions. This controls the cost of waiting over the entire readout, including idle sites, and permits the same threshold in a one-exposure phase estimator. The conclusion concerns metrological precision, with no requirement to recover the complete raw bit string.
+
+### Why the input promise matters
+
+[Quantum Parity Under Erasure](https://github.com/GoGoKo699/Quantum-Parity-Under-Erasure/blob/8e0a7f96c883147b5aee84cebc2e2d3f464e45a0/science/02-noisy-circuits.md) optimizes a single Pauli path for a parity perturbation about the maximally mixed state, without extra initialized cells. [Noise-Limited Work Extraction](https://github.com/GoGoKo699/Noise-Limited-Work-Extraction/blob/2730e70c3374680a0fc7c649fb12e7995c4f73b6/science/parity-work.md) and [Non-Clifford Work Extraction](https://github.com/GoGoKo699/Non-Clifford-Work-Extraction/blob/be0985acd6bc35ee835a9261fe7513ce00b44fd3/science/parity-gathering.md) track the cost of gathering parity into local energy under all-site noise. Those inputs have maximally mixed proper marginals. Here the supplied GHZ probe has correlated cells with enough structure to recover blank wires unitarily. The final statistic uses a nonlinear vote between several parity computations. A bound on one Pauli path for the mixed input cannot be imposed on this decoder.
 
 ## Scope of the comparison
 

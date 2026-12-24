@@ -1,13 +1,14 @@
 # Noisy Readout Depth
 
-Question: how does coherent terminal readout depth constrain local phase information and global phase risk under independent detector noise?
+Question: how does coherent terminal readout depth constrain local phase information and global phase risk under independent detector and layer noise?
 
 Authoritative route:
-- science/model.md: exact model, depth convention, quantifiers, and T1–T5.
+- science/model.md: exact model, depth convention, quantifiers, ideal-gate T1–T5 and noisy-layer T6.
 - science/converse.md: erasure degradation, environmental gauge, support-intersection covariance, and causal-cone counts.
 - science/construction.md: inherited compress–Hadamard–fanout primitive organized into blocks; exact parity likelihood; two-setting and continuous-phase variants; depth and gate count.
 - science/frontier.md: finite grouping lemma, full-cube tiling, uniform-in-size logarithmic lattice frontier, and all-to-all bounds.
 - science/global-phase-risk.md: periodic risk converse, single-exposure multiscale estimator, explicit sensor allocation and matched global depth orders.
+- science/layer-noise.md: all-site depolarization, first-layer gauge, three parity computations on recycled sensors, full-information condition and noisy global packing.
 - science/detectors.md: fixed finite-alphabet classical detectors, overlap, repetition discrimination, and independent random-complement symmetrization.
 - science/interpretation.md: resource accounting, global phase ambiguity, and counterexamples outside the model.
 - references/RELATED_WORK.md: inherited methods, exact model/quantifier comparison, and source locations.
@@ -19,17 +20,17 @@ Authoritative route:
 - verification/README.md: reproduction commands and the scope of finite checks.
 
 For the shortest scientific story, read README.md, science/model.md, and science/interpretation.md.
-For a proof audit, read model, converse, construction, frontier, then global-phase-risk or detectors for the respective extensions.
+For a proof audit, read model, converse, construction, frontier and global-phase-risk. Follow layer-noise for the joint depth and fault bounds, or detectors for the ideal-gate general detector law.
 For study, start with learning/README.md, use learning/MILESTONES.md as the fixed project map, and follow learning/ANCHOR.md and learning/BRIDGE.md alongside the linked science pages.
 For reproduction, run python3 verification/run_all.py after installing verification/requirements.txt.
 
 Essential distinctions:
 - N qubit sensors, additive generator sum(Z_i)/2; arbitrary supplied input state.
-- d counts disjoint two-qubit layers after encoding, with ideal gates and one independent terminal detector round.
+- d counts disjoint two-qubit layers after encoding, with ideal local rotations and one independent terminal detector round. For T6 every two-qubit layer incurs unflagged independent depolarization q on all sites including idles.
 - The converse is pointwise and applies to every probe; the lower protocol works at every phase with a retained setting label.
 - Full cubic grids support matched geometric achievability. Bounded density alone supports only the geometric converse.
 - The lattice result matches the order of log(1+F/N). All-to-all has a matching Heisenberg-depth order but an unresolved leading coefficient.
-- Continuous recorded phases attain an asymptotically unit ideal-information fraction; two fixed settings suffice for a constant fraction.
+- With sufficient depth the effective group size is K=min(N,1/q). The optimal orders are NK for local FI and 1/(NK) for global risk. Bounded Nq permits Heisenberg scaling. Recovering the full local fraction in the limit requires and permits Nq tending to zero.
 - The asymmetric-detector BSC formula is exact after unmasking and marginalizing complement labels; retaining more data may increase information.
 - A single protected GHZ frequency remains aliased. The global estimator uses Ramsey anchors and multiple protected frequencies within the original sensor budget and one terminal round.
 - Readout depth is not total preparation-and-sensing cost.
