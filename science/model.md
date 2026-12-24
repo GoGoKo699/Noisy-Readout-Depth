@@ -143,7 +143,7 @@ For fixed independent symmetric detector errors, the [global risk theorem](globa
 
 ### T6. Noise after every readout layer
 
-Retain the binary symmetric detectors and change the physical channel between layers. Every site is independently replaced by $I/2$ with probability $q$ after each executed two-qubit layer, including the last, even when idle. No record of replacements is available. Define $K=\min\{N,1/q\}$ with $K=N$ at $q=0$.
+Retain the binary symmetric detectors and change the physical channel between layers. Every site is independently replaced by $I/2$ with probability $q$ after each executed two-qubit layer, including the last, even when idle. No record of replacements is available. Define $K=\min(N,1/q)$ with $K=N$ at $q=0$.
 
 The [layer-noise theorem](layer-noise.md) gives optimal orders $NK$ for local information and $1/(NK)$ for worst-case circular risk. At the requisite depths, bounded $Nq$ suffices for Heisenberg orders, and vanishing $Nq$ suffices for the local fraction to approach one. The corresponding necessities hold for every allowed depth and probe. The proof includes the grid frontier, the all-to-all depth orders and the cost of storing idle Ramsey probes.
 

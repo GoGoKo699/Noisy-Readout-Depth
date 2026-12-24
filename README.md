@@ -6,7 +6,7 @@ Each extra layer can spread a signal over more detectors. It can also damage the
 
 There are $N$ qubit sensors with signal generator $H=\frac12\sum_i Z_i$. The input state is supplied. Each terminal bit flips independently with fixed probability $0\lt p\lt1/2$. Depth counts disjoint two-qubit layers. Local gates are ideal and classical settings can be recorded.
 
-For $K=\min\{N,1/q\}$, taking $1/0=\infty$, the best worst-phase local Fisher information has order $NK$. The optimal worst-case circular risk for a completely unknown phase has order $1/(NK)$. The [proof with noise after every layer](science/layer-noise.md) gives both bounds and a readout using only the exposed sensors.
+For $K=\min(N,1/q)$, taking $1/0=\infty$, the best worst-phase local Fisher information has order $NK$. The optimal worst-case circular risk for a completely unknown phase has order $1/(NK)$. The [proof with noise after every layer](science/layer-noise.md) gives both bounds and a readout using only the exposed sensors.
 
 | Connectivity | Depth order to attain both scales as $K$ grows |
 |---|---|

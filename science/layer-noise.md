@@ -54,7 +54,7 @@ h=U\left(\sum_{i\text{ in part}} Z_i/2\right)U^\dagger
 =\sum_{P\ne I}c_P P.
 ```
 
-Here $P$ runs over Hermitian Pauli strings. There are at most 15 terms, with real coefficients and $\sum_P c_P^2\le 1$ by normalized trace orthogonality and $\|h\|\le 1$.
+Here $P$ runs over Hermitian Pauli strings. There are at most 15 terms, with real coefficients and $\sum_P c_P^2\le 1$ by normalized trace orthogonality and $\lVert h\rVert \le 1$.
 
 ### An environmental representation with single-site errors
 
@@ -73,7 +73,7 @@ W^\dagger G_P W &= c_P P,\\
 \end{aligned}
 ```
 
-For $G=\sum_P G_P$, the triangle and Cauchy–Schwarz inequalities give $\|GW\|^2\le120/q$. The derivative residual $L=GW-Wh$ therefore satisfies
+For $G=\sum_P G_P$, the triangle and Cauchy–Schwarz inequalities give $\lVert GW\rVert ^2\le120/q$. The derivative residual $L=GW-Wh$ therefore satisfies
 
 ```math
 \begin{aligned}
@@ -94,7 +94,7 @@ s\sum_j L_j^{\mathrm{ins}}
 -(1-s) W_{\mathrm{all}} H'.
 ```
 
-The insertion at part $j$ uses $L$ there and $W$ elsewhere. The zero overlap above kills every cross term between distinct insertions and with the last term, even for entangled inputs. Bound the pure-state information by four times the squared derivative norm. There are at most $N$ parts and $\|H'\|=N/2$. Hence
+The insertion at part $j$ uses $L$ there and $W$ elsewhere. The zero overlap above kills every cross term between distinct insertions and with the last term, even for entangled inputs. Bound the pure-state information by four times the squared derivative norm. There are at most $N$ parts and $\lVert H'\rVert =N/2$. Hence
 
 ```math
 F_C\le (1-s)^2N^2+s^2\,480N/q.
@@ -181,13 +181,13 @@ Since $r$ has order $K/b$ and $m$ has order $M/r$, this is $O(1/(NK))$. All laye
 
 ### Intermediate depths and necessity
 
-On the grid choose the largest cell side allowed by the displayed sufficient depth and cap it at the preceding rounded side. For sufficiently large $d,K$, $b$ then has order $\min\{(d+1)^D,\log(1+K)\}$. Replace the group cap in both proofs by
+On the grid choose the largest cell side allowed by the displayed sufficient depth and cap it at the preceding rounded side. For sufficiently large $d,K$, $b$ then has order $\min((d+1)^D,\log(1+K))$. Replace the group cap in both proofs by
 
 ```math
 \left\lfloor a\min\{K/b,e^{2c_p b}\}\right\rfloor.
 ```
 
-The block error bound gives the same visibility floor. Both the attainable information and the attainable inverse risk are at least a constant times $N\min\{K,b e^{2c_p b}\}$. Bounded depth or bounded $K$ uses product Ramsey probes. Taking logarithms and combining the two converse bounds proves the full grid claim, including necessity of its threshold depth.
+The block error bound gives the same visibility floor. Both the attainable information and the attainable inverse risk are at least a constant times $N\min(K,b e^{2c_p b})$. Bounded depth or bounded $K$ uses product Ramsey probes. Taking logarithms and combining the two converse bounds proves the full grid claim, including necessity of its threshold depth.
 
 For all-to-all gates the [support bound](converse.md#all-to-all-layers) requires $d\ge\log_2\log K-O_p(1)$ to attain either optimum for growing $K$. The construction uses $2\log_2\log K+O_p(1)$ layers. The leading coefficient remains open. So do the exact optimal constants for $Nq$ approaching a positive limit. The proof depends on independent one-site replacements and fixed informative terminal detectors. Correlated faults across lanes would require a different reliability argument.
 
