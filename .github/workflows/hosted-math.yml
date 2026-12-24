@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: '90bdafe0368654059eabc4f2b155783fac5c165a'
+      CAPTURE_REVISION: 'a59f54bf20f83e944e038c384627ef10e6a22237'
       PROOF_PAGE: 'science/layer-noise.md'
     steps:
       - name: Check out validation helper source
