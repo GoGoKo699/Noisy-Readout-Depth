@@ -11,7 +11,7 @@ The single educational anchor is Géza Tóth and Iagoba Apellaniz, *Quantum metr
 | Background and preliminaries | [M01–M12](#m01) | One qubit and one outcome distribution; local information and entanglement; noise, classical reliability and circuit causality; the complete resource question. |
 | Narrative and innovation | [M13–M30](#m13) | Local ingredients of the converse and decoder; their assembly into finite bounds and depth laws; detector generality, resource boundaries and the full contribution. |
 
-The **12/18 allocation** reflects the project's three prerequisites: local quantum estimation, the causal reach of a circuit, and the reliability of repeated classical outcomes. The second phase develops both proof and construction components before combining them into architecture-dependent results. Its final milestones integrate the detector class, physical limitations and attribution. The map covers the project's conceptual structure without requiring every technical lemma or neighboring subject.
+The **12/18 allocation** reflects the project's three prerequisites: local quantum estimation, the causal reach of a circuit, and the reliability of repeated classical outcomes. The second phase builds the proof and the construction before combining them into architecture-dependent results. The last milestones connect detector generality, layer noise, global estimation and attribution. The map covers the project's conceptual structure without requiring every technical lemma or neighboring subject.
 
 Dependencies refer only to earlier milestones. A dependency identifies an idea used by the target; it does not replace the explanation in the scientific source.
 
@@ -71,11 +71,11 @@ Dependencies refer only to earlier milestones. A dependency identifies an idea u
 
 **Where an imperfection acts**
 
-- **Central question:** Why does noise during sensing differ from an assignment error after coherent readout?
-- **Understanding target:** Locate preparation, encoding, coherent readout and terminal detection in the experiment. Explain why already-lost state coherence limits every later measurement, whereas detector noise may be mitigated by reorganizing the information beforehand.
+- **Central question:** How do sensing noise, faults between readout layers and an incorrect detector report affect different stages?
+- **Understanding target:** Locate preparation, encoding, coherent readout and terminal detection in the experiment. Explain why already-lost state coherence limits every later measurement, whereas detector noise may be mitigated by reorganizing the information beforehand. Locate the errors suffered by idle sites during that reorganization.
 - **Dependencies and story role:** M04–M05. Introduce the physical boundary that makes the project a readout-resource problem.
 - **Conceptual connection:** The location of a channel in the experiment matters because an entangling readout generally does not commute with it.
-- **Source pointers:** Anchor §6, especially Eq. (132), as a comparison with state noise; [sensors, circuit and detector](../science/model.md#sensors-circuit-and-detector), [gate and sensing noise](../science/interpretation.md#gate-and-sensing-noise-are-not-corrected-by-this-result).
+- **Source pointers:** Anchor §6, especially Eq. (132), as a comparison with state noise; [sensors, circuit and detector](../science/model.md#sensors-circuit-and-detector), [gate and sensing noise](../science/interpretation.md#what-the-first-noisy-layer-changes).
 
 ### M07
 
@@ -115,7 +115,7 @@ Dependencies refer only to earlier milestones. A dependency identifies an idea u
 - **Understanding target:** Distinguish a mathematical purification from an accessible physical ancilla. Explain why tracing out an environment cannot increase QFI and why changing only that environment can change a purification without changing the receiver's state.
 - **Dependencies and story role:** M04, M06, M09. Supply the logical basis for the universal converse.
 - **Conceptual connection:** A more informative receiver can upper-bound the actual detector; environmental freedom then makes that upper bound calculable.
-- **Source pointers:** Anchor §4.2, Eqs. (62), (77), and §6's channel-bound discussion; [informative comparison channel](../science/converse.md#1-an-informative-channel-above-the-noisy-detector), [legitimate environmental gauge](../science/converse.md#2-a-legitimate-environmental-gauge).
+- **Source pointers:** Anchor §4.2, Eqs. (62), (77), and §6's channel-bound discussion; [informative comparison channel](../science/converse.md#1-an-informative-channel-above-the-noisy-detector), [legitimate environmental gauge](../science/converse.md#2-a-legitimate-environmental-gauge), [two single-site error labels](../science/layer-noise.md#an-environmental-representation-with-single-site-errors).
 
 ### M11
 
@@ -132,7 +132,7 @@ Dependencies refer only to earlier milestones. A dependency identifies an idea u
 **The complete resource question**
 
 - **Central question:** What exactly is optimized, and what must an upper bound and a construction each establish?
-- **Understanding target:** State the experiment with an arbitrary supplied probe, fixed independent terminal detectors, ideal readout gates and one detector round. Interpret the supremum over allowed protocols and infimum over phase in $\mathcal F(N,d)$; distinguish a pointwise all-probe ceiling from one attained protocol.
+- **Understanding target:** State the experiment with an arbitrary supplied probe, fixed independent terminal detectors, one detector round and either ideal layers or independent replacements after each layer. Interpret the supremum over allowed protocols and infimum over phase in $\mathcal F(N,d)$; distinguish a pointwise all-probe ceiling from one attained protocol.
 - **Dependencies and story role:** M01–M11. Synthesize the background into the full scientific problem.
 - **Conceptual connection:** The central issue is how a bounded readout resource converts available quantum sensitivity into recorded local information.
 - **Source pointers:** Anchor §§2.2, 4.1–4.3 and 6; [complete model and principal statements](../science/model.md), [resource accounting](../science/interpretation.md#resource-accounting).
@@ -244,10 +244,10 @@ Dependencies refer only to earlier milestones. A dependency identifies an idea u
 **Choosing a sensing group small enough to read reliably**
 
 - **Central question:** What should be done when the available blocks cannot protect one global GHZ parity?
-- **Understanding target:** Explain the choice of at most order $1/\epsilon_b$ blocks per GHZ group, the uniform visibility lower bound, and how independent groups' FI adds. Account for a final smaller group instead of assuming divisibility.
+- **Understanding target:** Explain the choice of at most order $1/\epsilon_b$ blocks per GHZ group, the uniform visibility lower bound, and how independent groups' FI adds. Recompute the group cap when each block also has a failure term proportional to $bq$. Account for a final smaller group instead of assuming divisibility.
 - **Dependencies and story role:** M03, M18–M20, M22. Assemble many blocks into a finite-size protocol at any available block volume.
 - **Conceptual connection:** The construction trades coherent group size against accumulated logical errors, then uses repetition across groups to exploit the full sensor budget.
-- **Source pointers:** Anchor §4.1 supplies classical FI and §4.2, Eq. (72), its quantum additivity counterpart; [finite grouping lemma](../science/frontier.md#a-finite-grouping-lemma).
+- **Source pointers:** Anchor §4.1 supplies classical FI and §4.2, Eq. (72), its quantum additivity counterpart; [finite grouping lemma](../science/frontier.md#a-finite-grouping-lemma), [grouping with layer faults](../science/layer-noise.md#attainment-at-every-noise-scale).
 
 ### M24
 
@@ -264,10 +264,10 @@ Dependencies refer only to earlier milestones. A dependency identifies an idea u
 **The matched logarithmic lattice frontier**
 
 - **Central question:** In what precise sense do the lattice upper and lower bounds match?
-- **Understanding target:** Combine the causal ceiling and packed-block lower bound to interpret $\log(1+\mathcal F/N)$ as order $\min\lbrace(d+1)^D,\log(1+N)\rbrace$. Explain fixed-depth extensivity, the intermediate enhancement and saturation, while distinguishing a logarithmic-order theorem from matched exponential constants.
+- **Understanding target:** Combine the causal ceiling and packed-block lower bound to interpret $\log(1+\mathcal F/N)$ as order $\min\lbrace(d+1)^D,\log(1+N)\rbrace$. Explain saturation with ideal gates and the change to $K=\min(N,1/q)$ with noisy layers. Identify which exponential constants remain undetermined.
 - **Dependencies and story role:** M12, M21–M24. Synthesize the two arguments into the principal geometric frontier.
 - **Conceptual connection:** Accessible causal volume limits information from above and protects logical decisions from below.
-- **Source pointers:** Anchor §§4.1–4.2 supplies the performance framework; [logarithmic-order derivation](../science/frontier.md#deriving-the-logarithmic-order-statement), [T2](../science/model.md#t2-geometric-precision-frontier).
+- **Source pointers:** Anchor §§4.1–4.2 supplies the performance framework; [logarithmic-order derivation](../science/frontier.md#deriving-the-logarithmic-order-statement), [T2](../science/model.md#t2-geometric-precision-frontier), [intermediate depths](../science/layer-noise.md#intermediate-depths-and-necessity).
 
 ### M26
 
@@ -281,13 +281,13 @@ Dependencies refer only to earlier milestones. A dependency identifies an idea u
 
 ### M27
 
-**Logarithmic blocks recover nearly all ideal local information**
+**When can nearly all ideal local information be recovered?**
 
-- **Central question:** How can a small readout volume preserve the phase of almost the entire sensor array?
-- **Understanding target:** Connect exponential block reliability to vanishing accumulated parity error for blocks of order $\log N$. Explain why $N'/N\to1$ matters and why the recorded uniform-phase protocol, rather than merely the two-setting lower bound, establishes $F_C/N^2\to1$ uniformly over phase.
-- **Dependencies and story role:** M18–M20, M22, M24–M26. Integrate asymptotic attainment with the necessary depth orders.
+- **Central question:** Why can bounded $Nq$ preserve the quadratic order while recovering the entire fraction requires vanishing $Nq$?
+- **Understanding target:** Track the five sites cleared by a six-site GHZ compression. Explain which fault can spoil two copies, when the computations separate and why one bad lane is tolerated. Combine the block error and covered fraction with the uniform recorded phase to show $F_C/N^2\to1$. Derive necessity by interpolating the first-layer environmental representation with the ideal ceiling.
+- **Dependencies and story role:** M10, M14–M15, M18–M20, M22–M26. Integrate asymptotic attainment with the necessary depth orders.
 - **Conceptual connection:** The construction approaches the ideal information ceiling while paying only for protecting logical measurement bits, with probe preparation accounted separately.
-- **Source pointers:** Anchor §§2.2, 4.1–4.2; [logarithmic-block attainment](../science/construction.md#6-logarithmic-blocks-recover-nearly-all-local-information), [threshold consequences](../science/frontier.md#threshold-consequences).
+- **Source pointers:** Anchor §§2.2, 4.1–4.2; [logarithmic-block attainment](../science/construction.md#6-logarithmic-blocks-recover-nearly-all-local-information), [first-layer ceiling](../science/layer-noise.md#keeping-the-ideal-ceiling-in-the-bound), [replicated computations](../science/layer-noise.md#why-the-majority-still-works), [worked example](BRIDGE.md#10-the-cost-of-waiting).
 
 ### M28
 
@@ -304,17 +304,17 @@ Dependencies refer only to earlier milestones. A dependency identifies an idea u
 **Global phase risk with the same sensor budget**
 
 - **Central question:** How can one exposure resolve the aliases of a high-frequency GHZ fringe?
-- **Understanding target:** Design a coarse Ramsey reference and a hierarchy of protected GHZ frequencies. Explain why the first incorrect unwrap contributes a scale-dependent loss and how the weighted repetition schedule keeps its contribution small. Derive the circular information bound by periodic integration by parts.
-- **Dependencies and story role:** M02–M03, M11, M19–M20, M22–M26. Turn the depth-dependent information bounds into a global inference theorem under the same sensor budget.
+- **Understanding target:** Design a coarse Ramsey reference and a hierarchy of protected GHZ frequencies. Explain why the first incorrect unwrap contributes a scale-dependent loss and how the weighted repetition schedule keeps its contribution small. Include idle Ramsey contrast in the noisy-layer budget. Derive the circular information bound by periodic integration by parts.
+- **Dependencies and story role:** M02–M03, M11, M19–M20, M22–M27. Turn the depth-dependent information bounds into a global inference theorem under the same sensor budget.
 - **Conceptual connection:** Poorly localized fringe choices can dominate mean-square error. Coarse probes and repeated measurements at several protected frequencies control those errors within the same exposure.
-- **Source pointers:** Anchor §4.1 supplies the local information definition; [global risk theorem](../science/global-phase-risk.md), [multiscale antecedents](../references/RELATED_WORK.md#higgins2009).
+- **Source pointers:** Anchor §4.1 supplies the local information definition; [global risk theorem](../science/global-phase-risk.md), [noisy Ramsey anchors](../science/layer-noise.md#counting-the-coarse-measurements), [multiscale antecedents](../references/RELATED_WORK.md#higgins2009).
 
 ### M30
 
 **The complete scientific contribution**
 
 - **Central question:** What has been established, how do its two arguments fit together, and how does it relate to previous work?
-- **Understanding target:** Explain the arbitrary-probe ceiling and the local and global lattice frontiers. Identify what would change under correlated detector errors, repeated measurement, or a preparation-depth constraint. Credit the inherited purification, decoder, and multiscale mechanisms. Distinguish the ideal-detector depth result and the checks supporting each proof.
+- **Understanding target:** Explain the causal-support and first-layer ceilings and the local and global lattice frontiers. Predict the information and risk orders for $q=1/\sqrt N$. Identify what would change under correlated detector errors, repeated measurement, or a preparation-depth constraint. Credit the inherited purification, decoder, and multiscale mechanisms. Distinguish the ideal-detector depth result and the checks supporting each proof.
 - **Dependencies and story role:** M12–M29. Synthesize the narrative, assumptions, proof dependencies, attainable protocols and open quantitative gap.
 - **Conceptual connection:** Input entanglement supplies phase sensitivity; sufficient coherent readout makes that sensitivity accessible through independent imperfect detectors.
-- **Source pointers:** Anchor §§2.2, 4.1–4.3, 5.1 and 6 supplies the foundational context; [principal results](../science/model.md#principal-results), [what is and is not sharp](../science/frontier.md#what-is-and-is-not-sharp), [concrete failure modes](../science/interpretation.md#assumptions-with-concrete-failure-modes), [related work](../references/RELATED_WORK.md), [verification and its limits](../verification/README.md).
+- **Source pointers:** Anchor §§2.2, 4.1–4.3, 5.1 and 6 supplies the foundational context; [principal results](../science/model.md#principal-results), [layer noise](../science/layer-noise.md), [what is and is not sharp](../science/frontier.md#what-is-and-is-not-sharp), [concrete failure modes](../science/interpretation.md#assumptions-with-concrete-failure-modes), [related work](../references/RELATED_WORK.md), [verification and its limits](../verification/README.md).

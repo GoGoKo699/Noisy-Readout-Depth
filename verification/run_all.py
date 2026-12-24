@@ -13,6 +13,7 @@ def main():
         "check_frontier.py",
         "check_detectors.py",
         "check_global_phase_risk.py",
+        "check_layer_noise.py",
     )
     for name in checks:
         completed = subprocess.run(

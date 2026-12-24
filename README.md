@@ -2,20 +2,24 @@
 
 **How much coherent control is needed to turn an entangled sensing state into useful data when the detectors are imperfect?**
 
-This project bounds the local Fisher information available from **every input state** after a depth-limited readout circuit and one round of independent noisy detection. Block readout attains the optimal depth orders for Heisenberg-scale local information. A multiscale experiment also attains the optimal depth orders for globally estimating a phase over the full circle in one exposure.
+Each extra layer can spread a signal over more detectors. It can also damage the signal. Suppose every site, even an idle one, is independently replaced by the maximally mixed state with probability $q$ after each two-qubit layer. The receiver gets no fault flags. **Heisenberg scaling is possible exactly when $Nq$ stays bounded**, given sufficient readout depth. The local Fisher information can approach the ideal $N^2$ in ratio exactly when $Nq\to0$.
 
-There are $N$ qubit sensors with signal generator $H=\frac12\sum_iZ_i$. Readout gates are ideal, and every terminal bit is independently flipped with fixed probability $0 \lt p \lt 1/2$. Depth counts disjoint two-qubit layers; local gates and recorded classical settings are allowed.
+There are $N$ qubit sensors with signal generator $H=\frac12\sum_i Z_i$. The input state is supplied. Each terminal bit flips independently with fixed probability $0\lt p\lt1/2$. Depth counts disjoint two-qubit layers. Local gates are ideal and classical settings can be recorded.
 
-| Readout connectivity | Necessary and sufficient depth order for $F_C=\Theta(N^2)$ |
+For $K=\min(N,1/q)$, taking $1/0=\infty$, the best worst-phase local Fisher information has order $NK$. The optimal worst-case circular risk for a completely unknown phase has order $1/(NK)$. The [proof with noise after every layer](science/layer-noise.md) gives both bounds and a readout using only the exposed sensors.
+
+| Connectivity | Depth order to attain both scales as $K$ grows |
 |---|---|
-| Full $D$-dimensional cubic grid, nearest-neighbor gates | $\Theta((\log N)^{1/D})$ |
-| All-to-all two-qubit gates | $\Theta(\log\log N)$ |
+| Full $D$-dimensional cubic grid, nearest neighbors | $(\log(1+K))^{1/D}$ |
+| All-to-all two-qubit gates | $\log(1+\log(1+K))$ |
 
-The all-to-all result determines the order, with an unresolved gap in the leading depth coefficient. Geometric achievability uses a full grid; bounded density alone supplies the converse, not the matching construction.
+At $q=1/N$ there is one replacement per layer on average. Over the whole readout the expected number grows without bound. To preserve precision, compress six neighboring sensors in a Greenberger–Horne–Zeilinger (GHZ) state into one leader and reuse the five cleared sites. The circuit [computes each block parity three times](science/layer-noise.md#recycle-the-sensors-to-protect-three-parity-computations), then uses a majority vote to tolerate faults that spoil one computation.
+
+With ideal readout gates ($q=0$), the depths for Heisenberg precision reduce to order $(\log N)^{1/D}$ on a grid and $\log\log N$ with all-to-all gates. The leading all-to-all depth coefficient is open. Full grids support the matching geometric construction. Bounded density alone supplies the converse.
 
 ## The information bound
 
-Let $C_i$ support the transformed signal generator $VZ_iV^\dagger/2$. At every phase and for every probe,
+For ideal gates, let $C_i$ support the transformed generator $VZ_iV^\dagger/2$. With layer noise, use the entire forward causal cone so it works for every Pauli history. At every phase and for every probe,
 
 ```math
 F_C\le
@@ -25,7 +29,7 @@ F_C\le
 
 Independent detector noise is bounded through a more informative erasure channel. An established environmental-gauge method, evaluated for these supports, makes disjoint contributions cancel. Circuit causality then gives the depth bounds.
 
-On a full cubic grid, the optimum phase-uniform **local** information $\mathcal F(N,d)$ satisfies the sharper frontier
+For ideal readout gates on a full cubic grid, the optimum phase-uniform **local** information $\mathcal F(N,d)$ satisfies the sharper frontier
 
 ```math
 \log\!\left(1+\frac{\mathcal F(N,d)}N\right)
@@ -33,13 +37,15 @@ On a full cubic grid, the optimum phase-uniform **local** information $\mathcal 
 \min\{(d+1)^D,\log(1+N)\}\right).
 ```
 
-The constants are uniform in size and depth for fixed $p,D$. This matches the order of the logarithmic enhancement, not its exact leading coefficient.
+The constants are uniform in size and depth for fixed $p,D$. The exact leading coefficient of the logarithmic enhancement remains open.
+
+With layer noise, [the grid law](science/layer-noise.md#intermediate-depths-and-necessity) holds with $\log(1+K)$ replacing the saturation term $\log(1+N)$. The same order holds for the logarithmic improvement in inverse circular risk.
 
 ## Global phase estimation
 
 A single large GHZ probe gives repeated fringes. The [global estimator](science/global-phase-risk.md) uses single-sensor Ramsey probes to identify the coarse phase and protected GHZ groups of several sizes to refine it. All probes share one exposure and one terminal detector round. The coarse probes count toward the same sensor budget, and the readout uses no additional qubits.
 
-For fixed detector noise, the depth orders in the table are also necessary and sufficient to obtain worst-case circular mean-square error of order $N^{-2}$. On a full grid the [global risk](science/global-phase-risk.md#risk-and-principal-result) has the same logarithmic enhancement over the product-probe order $N^{-1}$ as the local-information frontier. The all-to-all leading depth coefficient remains open.
+For bounded $Nq$, the depth orders in the table are necessary and sufficient to obtain worst-case circular mean-square error of order $N^{-2}$. On a full grid the [global risk](science/global-phase-risk.md#risk-and-principal-result) has the same logarithmic enhancement over the product-probe order $N^{-1}$ as the local-information frontier. The all-to-all leading depth coefficient remains open.
 
 ## Read the science
 
@@ -47,6 +53,7 @@ Start with the [scientific reading route](science/README.md) and [exact model an
 
 | To understand or check | Read |
 |---|---|
+| Why the first noisy layer limits precision, and how later faults are tolerated | [Noise after every layer](science/layer-noise.md) |
 | Why arbitrary entanglement cannot evade the bound | [Causal-support converse](science/converse.md) |
 | How small readout blocks protect a large sensing phase | [Block construction](science/construction.md) |
 | Integer packing, intermediate depth, and the threshold orders | [Finite-size frontier](science/frontier.md) |
@@ -56,7 +63,7 @@ Start with the [scientific reading route](science/README.md) and [exact model an
 | Inherited methods and closest results | [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib) |
 | Reproducible finite calculations | [Verification](verification/README.md) |
 
-The construction uses GHZ sensing groups, compression within readout blocks, a leader rotation, and re-expansion before classical decoding. It needs no added qubits and at most $2N$ readout CNOT gates. Logarithmic blocks and a recorded uniform phase setting can recover $(1-o(1))N^2$ local information. The same depth orders hold for fixed informative classical detectors with nonzero output overlap.
+The ideal-gate construction uses GHZ sensing groups, compression within readout blocks, a leader rotation, and re-expansion before classical decoding. It needs no added qubits and at most $2N$ readout CNOT gates. Logarithmic blocks and a recorded uniform phase setting can recover $(1-o(1))N^2$ local information. The same depth orders hold for fixed informative classical detectors with nonzero output overlap.
 
 The global decoder primitive and the general purification machinery are established prior work. A recent ideal-detector result has the same threshold exponents under different quantifiers. The [attribution account](references/RELATED_WORK.md) makes those distinctions explicit.
 
@@ -75,11 +82,11 @@ python3 -m pip install -r verification/requirements.txt
 python3 verification/run_all.py
 ```
 
-The checks compare explicit small quantum circuits, detector distributions, circuit schedules, grouping calculations and a phase integral with the analytical formulas and committed expected outputs. General bounds and asymptotic claims rest on the written proofs. See [verification](verification/README.md) for commands, coverage and numerical tolerances.
+The checks compare explicit small quantum circuits, detector distributions, circuit schedules, grouping calculations and a phase integral with analytical predictions and recorded outputs. They also test the first noisy layer and inject individual faults throughout a nearest-neighbor circuit, including at idle sites. General bounds and asymptotic claims rest on the written proofs. See [verification](verification/README.md) for commands, coverage and numerical tolerances.
 
 ## Scope
 
-The optimized resource is terminal readout depth. The input probe is supplied; its preparation, sensing decoherence and noisy-gate behavior are separate costs. There is one terminal measurement round, independent detector noise, and bounded gate fan-in. The local result measures Fisher information. The global result measures circular loss and resolves the aliases by using multiple frequencies with independent symmetric bit flips. These assumptions are illustrated by explicit [counterexamples and resource comparisons](science/interpretation.md).
+The optimized resource is terminal readout depth. The probe is supplied. Preparation, sensing decoherence and correlated gate faults lie outside these results. There is one terminal measurement round, independent detector noise, and bounded gate fan-in. The local result measures Fisher information. The global result measures circular loss and resolves the aliases by using multiple frequencies with independent symmetric bit flips. These assumptions are illustrated by explicit [counterexamples and resource comparisons](science/interpretation.md).
 
 ## Purpose and contact
 

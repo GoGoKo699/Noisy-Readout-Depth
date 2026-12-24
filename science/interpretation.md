@@ -33,7 +33,7 @@ There are two different sizes in the construction. A GHZ **sensing group** of $M
 
 The block decision error decreases exponentially in $b$. Parity over about $M/b$ blocks remains reliable when their total error is small. Thus a block volume of order $\log M$ is enough. Filling that volume takes depth of order $(\log M)^{1/D}$ on a full grid or $\log\log M$ with all-to-all pairings.
 
-At smaller depth, the optimal strategy in the proof uses many smaller GHZ groups rather than one global group. Their informations add. This produces the lattice frontier: the logarithm of the enhancement over $N$ grows proportionally, up to constants, to the available readout volume until it reaches the $N^2$ ceiling.
+At smaller depth, the ideal-gate construction uses many smaller GHZ groups rather than one global group. Their informations add. This produces the lattice frontier: the logarithm of the enhancement over $N$ grows proportionally, up to constants, to the available readout volume until it reaches the $N^2$ ceiling.
 
 The construction does not restore an arbitrary unknown quantum state after detector noise. It protects the classical information needed for one phase-sensitive observable. That narrower task is sufficient for the attained Fisher information.
 
@@ -75,7 +75,13 @@ Suppose, outside the present model, each computational bit can be measured repea
 
 This uses zero entangling depth after sensing, but order $\log N$ measurement rounds and order $N\log N$ detector uses. The single-terminal-round condition is therefore substantive. A joint tradeoff between coherent depth and measurement rounds would need a different theorem.
 
-### Gate and sensing noise are not corrected by this result
+### What the first noisy layer changes
+
+A single round of independent depolarization after a two-qubit layer can limit the information even if the rest of the apparatus is perfect. For example, a replacement probability $q=N^{-1/2}$ permits order $N^{3/2}$ information at sufficient depth, below the ideal quadratic scale. The first gate can spread a single-site generator over two sites. Using two different single-site faults in the environmental representation bounds this two-site term at the same cost in $q$ as a single-site signal.
+
+Later faults need a different argument. The [three parity computations](layer-noise.md#why-the-majority-still-works) use the five sites cleared by each six-site compression. Each computation can fail because of many different faults, including those on idle wires. After the initial copies separate, a wrong majority requires damage in two computations. This removes the extra depth factor in the threshold. The resource table above concerns the ideal-gate decoder. The noisy construction has its own [gate and geometry counts](layer-noise.md#depth-and-geometry).
+
+### Sensing noise can remove the phase before readout
 
 For a concrete example, apply independent phase flips of probability $\gamma\in(0,1/2)$ to a GHZ state before readout. Its off-diagonal coherence is multiplied by
 $\kappa=(1-2\gamma)^N$. The state's QFI is then
@@ -84,7 +90,7 @@ $\kappa=(1-2\gamma)^N$. The state's QFI is then
 F_Q=N^2\kappa^2=N^2(1-2\gamma)^{2N}.
 ```
 
-This follows by viewing the state as an equatorial two-level Bloch vector of length $\kappa$ rotating at frequency $N$. Any later parameter-independent readout is bounded by that QFI. Thus the present decoder does not repair this fixed pre-readout dephasing. It is not a fault-tolerant sensing or noisy-gate theorem.
+This follows by viewing the state as an equatorial two-level Bloch vector of length $\kappa$ rotating at frequency $N$. Any later parameter-independent readout is bounded by that QFI. Thus the present decoder does not repair this fixed pre-readout dephasing. The layer-noise theorem assumes the phase survives until the readout begins.
 
 ### Detector parameters must be fixed in the asymptotic law
 

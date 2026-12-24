@@ -13,21 +13,21 @@ Begin with one qubit in an equal superposition. The signal operation generated b
 =\frac{\lvert0\rangle+e^{i\theta}\lvert1\rangle}{\sqrt2}.
 ```
 
-An $X$ measurement has two outcomes $Y=+1,-1$. Its ideal probabilities are $(1+Y\cos\theta)/2$. If the reported outcome is independently flipped with probability $p$, define $q=1-2p$. The actual likelihood becomes
+An $X$ measurement has two outcomes $Y=+1,-1$. Its ideal probabilities are $(1+Y\cos\theta)/2$. If the reported outcome is independently flipped with probability $p$, define $u=1-2p$. The actual likelihood becomes
 
 ```math
-P_\theta(Y=y)=\frac{1+yq\cos\theta}{2},
+P_\theta(Y=y)=\frac{1+yu\cos\theta}{2},
 \qquad 0 \lt p \lt \frac12.
 ```
 
-The error reduces the fringe contrast from one to $q$. Its effect on precision depends on the slope as well as the contrast. For any binary distribution of the form $P(y)=(1+ym)/2$, direct differentiation gives
+The error reduces the fringe contrast from one to $u$. Its effect on precision depends on the slope as well as the contrast. For any binary distribution of the form $P(y)=(1+ym)/2$, direct differentiation gives
 
 ```math
 F_C=\sum_{y=\pm1}\frac{[\partial_\theta P(y)]^2}{P(y)}
 =\frac{(\partial_\theta m)^2}{1-m^2}.
 ```
 
-Thus this sensor has $F_C=q^2\sin^2\theta/(1-q^2\cos^2\theta)$. At a quadrature, where the cosine crosses zero, it gives $q^2$. With independent product probes, informations add, giving an extensive benchmark proportional to $N$.
+Thus this sensor has $F_C=u^2\sin^2\theta/(1-u^2\cos^2\theta)$. At a quadrature, where the cosine crosses zero, it gives $u^2$. With independent product probes, informations add, giving an extensive benchmark proportional to $N$.
 
 The quantum Fisher information describes what an unrestricted measurement could extract from the state. The actual classical information describes the specified apparatus and record. A parameter-independent readout unitary preserves the state's QFI but can change how much reaches imperfect detectors. This distinction is the reason to study the readout circuit separately. See [M01–M04](MILESTONES.md#m01) and the [model](../science/model.md#the-information-being-bounded).
 
@@ -35,14 +35,14 @@ The quantum Fisher information describes what an unrestricted measurement could 
 
 A GHZ group of $M$ sensors accumulates a relative phase $M\theta$ under the same additive signal. Ideal local $X$ measurements reveal it through the product of their signs, or parity. The phase therefore oscillates $M$ times faster than the one-sensor fringe, and the ideal local information reaches $M^2$.
 
-One wrong detector sign reverses parity. For independent flips, the average sign of the error on each detector is $q$, so the average product is $q^M$. A known phase offset $\phi$ gives
+One wrong detector sign reverses parity. For independent flips, the average sign of the error on each detector is $u$, so the average product is $u^M$. A known phase offset $\phi$ gives
 
 ```math
 P_\theta(Y=y\mid\phi)
-=\frac{1+yq^M\cos(M\theta+\phi)}2.
+=\frac{1+yu^M\cos(M\theta+\phi)}2.
 ```
 
-At quadrature, the information is $M^2q^{2M}$. The factor $M^2$ grows polynomially while $q^{2M}$ decays exponentially at fixed $p>0$. A large supplied GHZ state can therefore be a poor sensor with this raw readout.
+At quadrature, the information is $M^2u^{2M}$. The factor $M^2$ grows polynomially while $u^{2M}$ decays exponentially at fixed $p>0$. A large supplied GHZ state can therefore be a poor sensor with this raw readout.
 
 This failure concerns one protocol. It does not rule out a better state or decoder. The construction below repairs the protocol; the later converse bounds all allowed protocols. Keeping those two claims distinct is essential. See [M05–M08](MILESTONES.md#m05) and [the raw-parity example](../science/interpretation.md#a-sensing-state-and-a-readable-record-are-different-resources).
 
@@ -186,7 +186,7 @@ All-to-all connectivity still has a leading-coefficient gap: necessity gives $d\
 
 ## 7. Which imperfections the theorem covers
 
-The review's noise discussion motivates asking what information survives an imperfect experiment. The location of the imperfection is crucial here. The detector acts after the coherent readout. The result does not reverse sensing decoherence already suffered by the probe, and its gates are ideal. A fixed pre-readout phase-flip channel can reduce GHZ QFI exponentially before this decoder starts.
+The review's noise discussion motivates asking what information survives an imperfect experiment. The location of the imperfection is crucial here. The detector acts after the coherent readout. The first six sections assume ideal readout gates. [Section 10](#10-the-cost-of-waiting) adds faults during readout. Neither model reverses earlier sensing decoherence. A fixed pre-readout phase-flip channel can reduce GHZ QFI exponentially before this decoder starts.
 
 The detector need not have symmetric binary output. For a fixed finite output alphabet, write $q_x(y)=P(y\mid x)$. Two constants control different parts of the proof:
 
@@ -197,7 +197,7 @@ B=\sum_y\sqrt{q_0(y)q_1(y)},
 \qquad \chi=-\log B.
 ```
 
-The common overlap $\eta$ allows erasure simulation; the discrimination rate $\chi$ makes repeated outputs reliable. For $0<\eta<1$, independent random complements of each block, undone after decoding, symmetrize the marginal logical error. The same parity and grouping arguments follow. The [detector extension](../science/detectors.md) specifies which labels are retained or marginalized and excludes arbitrary noncommuting POVMs.
+The common overlap $\eta$ allows erasure simulation; the discrimination rate $\chi$ makes repeated outputs reliable. For $0 \lt \eta \lt 1$, independent random complements of each block, undone after decoding, symmetrize the marginal logical error. The same parity and grouping arguments follow. The [detector extension](../science/detectors.md) specifies which labels are retained or marginalized and excludes arbitrary noncommuting POVMs.
 
 Several resource changes alter the question. Pair-correlated errors can preserve total parity despite imperfect individual detectors. Repeating nondestructive detector measurements supplies redundancy through additional rounds. Unbounded qubit density invalidates the quoted geometric cone counts. A sparse or disconnected layout need not support the full-cube construction. These are concrete boundaries with [explicit examples](../science/interpretation.md#assumptions-with-concrete-failure-modes), not consequences covered by the theorem.
 
@@ -207,7 +207,7 @@ Preparation is also separate: supplying a GHZ state across many blocks can be mu
 
 The construction and converse meet because detector reliability improves exponentially with block volume, while circuit causality limits the volume available in a given depth. Independent GHZ groups turn that local balance into a precision frontier. The upper bound's universal quantifier is supplied by the environmental calculation, not by extrapolating the GHZ example.
 
-The project inherits its metrological foundations, purification method and basic global decoder. The [related-work comparison](../references/RELATED_WORK.md) also identifies an ideal-detector depth transition with the same exponents and different quantifiers. The bounded contribution here is the terminal-noise, arbitrary-probe ceiling and its matching lattice enhancement and threshold constructions. [M30](MILESTONES.md#m30) integrates that claim with its provenance and resource limits.
+The project inherits its metrological foundations, purification method and basic global decoder. The [related-work comparison](../references/RELATED_WORK.md) also identifies an ideal-detector depth transition with the same exponents and different quantifiers. For ideal gates the arbitrary-probe ceiling meets the lattice enhancement and threshold constructions. With layer noise, the precision also depends on how much signal survives the first gate. [M30](MILESTONES.md#m30) integrates that claim with its provenance and resource limits.
 
 For the exact theorem route, read [model](../science/model.md) → [converse](../science/converse.md) and [construction](../science/construction.md) → [frontier](../science/frontier.md) → [detector extension](../science/detectors.md), [global risk](../science/global-phase-risk.md), and [physical interpretation](../science/interpretation.md). The [verification route](../verification/README.md) checks finite identities and circuit realizations; those computations complement the analytical proofs.
 
@@ -216,5 +216,21 @@ For the exact theorem route, read [model](../science/model.md) → [converse](..
 A two-quadrature readout of a group of $M$ GHZ sensors estimates the angle $M\theta$ modulo $2\pi$. As a worked step, suppose the coarse estimate is already within $\pi/(8M)$ of $\theta$. The candidate angles obtained by dividing by $M$ are separated by $2\pi/M$. If the quadrature angle is within $\pi/8$ of $M\theta$, the candidate nearest the coarse estimate is in the correct fringe. At the next frequency, $2M$, the preceding error doubles in phase units and still leaves enough room for the same rule.
 
 The [global protocol](../science/global-phase-risk.md#how-one-experiment-resolves-the-fringes) uses single-sensor Ramsey data to start this process. The high frequencies spend their sensors on fine precision. The low frequencies get extra repeats because an incorrect early fringe can cause a much larger error. All frequencies are measured in parallel in one exposure. The companion [periodic converse](../science/global-phase-risk.md#a-periodic-information-converse) takes a uniform prior over the phase circle, so the local score bounds global error without an unbiased-estimation assumption. See [M29](MILESTONES.md#m29) for the corresponding understanding target.
+
+## 10. The cost of waiting
+
+The [review's §6](ANCHOR.md) asks how independent noise affects a phase signal. Here the signal has already arrived when the first readout gates act. Suppose a qubit is replaced by the maximally mixed state with probability $q$ after each two-qubit layer, including when it sits idle. A Ramsey sensor waiting for $t$ layers keeps a fraction $(1-q)^t$ of its transverse polarization. The final detector contributes a further factor $u=1-2p$. Those factors multiply because replacement sets the polarization to zero and each later detector flip reverses the sign.
+
+Why should the first layer alone give an upper bound? The receiver could be handed its full quantum output and simulate the rest. In this thought experiment the generator on a newly coupled pair can include a product such as $X\otimes X$. The environment labels for $X\otimes I$ and $I\otimes X$ each have probability proportional to $q$ at small $q$. Connecting these two labels in the purification produces the required product. The [first-layer calculation](../science/layer-noise.md#an-environmental-representation-with-single-site-errors) turns that observation into a cost proportional to $1/q$ per pair. Combining with the ideal ceiling sets the useful group size at order $\min(N,1/q)$.
+
+### Three decisions on eighteen sensors
+
+Start with three cells of six sensors, all part of one GHZ state. Each cell compresses its signal into one leader and clears five wires. Rotate each leader with a Hadamard and copy its basis label twice. Suppose the labels would read 1, 0, 1. Each of the three computations takes one copy from every cell. Its XOR is zero. It repeats that zero on three cleared targets. Each group of three detector reports gives one majority decision. A final vote combines the decisions.
+
+At $p=1/4$ and with no intervening faults, a majority of three reports is wrong with probability $a=5/32$. The final error is $3a^2-2a^3=1075/16384$. The [line check](../verification/check_layer_noise.py) finds this same value for every triple of raw labels.
+
+The timing of a fault matters. Flip the second copy before it controls the third, and two of the three computations now start with a wrong label. Flip it after copying, and only one computation starts wrong. Following each wire through every SWAP keeps this distinction intact even on a line. The [block estimate](../science/layer-noise.md#why-the-majority-still-works) charges all early faults and requires two separate failures later. It includes noise on unused wires as they wait.
+
+At $q=1/N$ the expected number of replacements over the entire circuit is its depth. Splitting the sensors into a fixed number of large groups keeps a useful fraction of the ideal information even as that count grows. To recover a fraction tending to one, the [first-layer ceiling](../science/layer-noise.md#keeping-the-ideal-ceiling-in-the-bound) requires $Nq\to0$. The [global estimator](../science/layer-noise.md#counting-the-coarse-measurements) also pays for the waiting Ramsey sensors. See [M27](MILESTONES.md#m27) and [M29](MILESTONES.md#m29).
 
 [Learning route](README.md) · [Educational anchor](ANCHOR.md) · [Thirty milestones](MILESTONES.md)

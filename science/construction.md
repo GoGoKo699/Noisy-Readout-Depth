@@ -49,14 +49,14 @@ The tie term is present only for even $b$. The error is independent of the input
 Let
 
 ```math
-q=1-2p>0,\qquad
+u=1-2p>0,\qquad
 c_p=-\log\!\left(2\sqrt{p(1-p)}\right)>0.
 ```
 
 Equal-prior maximum-likelihood testing gives majority with fair ties. Ignoring all but one outcome is an available test, so
 
 ```math
-0<\epsilon_b\le p<\frac12.
+0 \lt \epsilon_b\le p \lt \frac12.
 ```
 
 For the two repeated detector distributions $P_0^{\otimes b},P_1^{\otimes b}$, the equal-prior error is half the sum of their pointwise minimum. Since $\min(a,b)\le\sqrt{ab}$,
