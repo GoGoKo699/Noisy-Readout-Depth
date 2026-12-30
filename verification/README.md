@@ -90,3 +90,7 @@ The analytical proof dependencies are:
 6. [Layer noise](../science/layer-noise.md) combines the first-layer channel bound with independent replicated parity computations and idle sensor accounting.
 
 Source checks and numerical tests also do not establish correct rendering by a hosting platform. Mathematical display is a separate visual inspection.
+
+## [How many perfect detectors replace a layer of readout?](../science/extension.md)
+
+Run `python3 verification/check_extension.py` from the repository root with Python 3.11 and numpy. Successful execution ends without an assertion failure. The finite examples exercise the calculation under the assumptions on the linked page. The general conclusion uses the proof there.

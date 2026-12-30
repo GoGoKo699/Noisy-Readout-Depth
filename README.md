@@ -17,6 +17,12 @@ At $q=1/N$ there is one replacement per layer on average. Over the whole readout
 
 With ideal readout gates ($q=0$), the depths for Heisenberg precision reduce to order $(\log N)^{1/D}$ on a grid and $\log\log N$ with all-to-all gates. The leading all-to-all depth coefficient is open. Full grids support the matching geometric construction. Bounded density alone supplies the converse.
 
+## What if a few detectors are perfect?
+
+With all-to-all gates, a perfect detector can collect a share of a GHZ phase from up to twice as many sensors per readout layer. Below the depth where noisy detection can sustain Heisenberg precision, the number of perfect sites times this collection factor must cover a constant fraction of the sensors. The condition also suffices for a single estimate on the entire phase circle.
+
+[Tradeoff and proof](science/extension.md) · [Erasure, parity and resource checks](verification/check_extension.py)
+
 ## The information bound
 
 For ideal gates, let $C_i$ support the transformed generator $VZ_iV^\dagger/2$. With layer noise, use the entire forward causal cone so it works for every Pauli history. At every phase and for every probe,
