@@ -318,3 +318,9 @@ Dependencies refer only to earlier milestones. A dependency identifies an idea u
 - **Dependencies and story role:** M12–M29. Synthesize the narrative, assumptions, proof dependencies, attainable protocols and open quantitative gap.
 - **Conceptual connection:** Input entanglement supplies phase sensitivity; sufficient coherent readout makes that sensitivity accessible through independent imperfect detectors.
 - **Source pointers:** Anchor §§2.2, 4.1–4.3, 5.1 and 6 supplies the foundational context; [principal results](../science/model.md#principal-results), [layer noise](../science/layer-noise.md), [what is and is not sharp](../science/frontier.md#what-is-and-is-not-sharp), [concrete failure modes](../science/interpretation.md#assumptions-with-concrete-failure-modes), [related work](../references/RELATED_WORK.md), [verification and its limits](../verification/README.md).
+
+## Apply the final milestone
+
+Take thirteen sensors and four perfect detectors at depth two. Design the compression trees and calculate the parity fringe. Explain why the fringe alone cannot identify a phase and count the rounding cost of splitting each dyadic group separately.
+
+[Compare with the derivation](../science/extension.md) · [Reproduce a finite case](../verification/check_extension.py)

@@ -22,3 +22,7 @@ The answer has two parts. An upper bound applies to every input state and every 
 The proofs form a short dependency structure. The detector-to-erasure comparison and an environmental gauge give the support-intersection bound. Circuit causality turns it into architecture-dependent upper bounds. The block construction, its decoding error, and an explicit packing argument give the lower bounds. These meet in the logarithmic-order lattice frontier and the optimal orders of depth for Heisenberg-scale local Fisher information. The global result combines the information bound with a periodic risk argument, and the decoder with coarse Ramsey anchors and protected harmonics.
 
 Throughout, the physical generator is a sum of single-qubit Pauli operators, detector errors are independent, and only one terminal measurement round is allowed. T1–T5 use ideal readout gates. T6 adds unflagged depolarization after each layer. It combines a first-layer information bound with three copies of the parity computation on recycled sensors. The global analysis counts all sensors used for phase identification within one exposure. Probe preparation remains a separate resource. The [model](model.md) fixes these qualifications before any asymptotic statement.
+
+## [How many perfect detectors replace a layer of readout?](extension.md)
+
+At all-to-all readout depths with 2^d below a sufficiently small multiple of log N, Heisenberg precision for local information and global circular risk is equivalent to s·2^d covering a constant fraction of N sensors.

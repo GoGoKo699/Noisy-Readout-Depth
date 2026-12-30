@@ -37,3 +37,8 @@ Essential distinctions:
 - Purification machinery and the global GHZ decoder are inherited. Consult related work before describing novelty.
 - Finite numerical checks do not establish universal theorems, experimental performance, or publication priority.
 - The common learning route has one educational anchor. Supplementary reviews in the bibliography are not additional prerequisites.
+
+## How many perfect detectors replace a layer of readout?
+
+- [Model and proof](science/extension.md) — At all-to-all readout depths with 2^d below a sufficiently small multiple of log N, Heisenberg precision for local information and global circular risk is equivalent to s·2^d covering a constant fraction of N sensors.
+- [Finite check](verification/check_extension.py)
